@@ -148,5 +148,56 @@ class ReportService
                $rezultati [] = $raporti;
         }
     }
+
+        public function updateReportStatus(
+            int $id,
+            string $statusiRi
+        ): bool{
+            $raporti = $this ->repository -> findById($id);
+
+            if ($raporti ====null){
+                throw new RunTimeException(
+                    "Raportimi nuk ekziston."
+                );
+
+            }
+            
+            $kalimet =[
+                ReportStatus:: PENDING =>[
+                    ReportStatus:: APPROVED,
+                    ReportStatus:: REJECTED
+                ],
+                ReportStatus :: APPROVED =>[
+                    ReportStatus:: ASSIGNED
+                ],
+                ReportStatus :: ASSIGNED=>{
+                    ReportStatus:: IN_PROGRESS
+                },
+                ReportStatus:: IN_PROGRESS =>[
+                    ReportStatus ::RESOLVED
+                ],
+                ReportStatus :: RESOLVED=>[
+                    ReportStatus :: CLOSED
+                ]
+            ];
+
+            $statusiAktual =$raporti ->getStatus();
+
+              if(!in_array(
+              {
+                $statusiRi,
+                $kalimet[$statusiAktual]?? [],
+                true
+              )){
+                throw new RunTimeException(
+                    "Kalimi ne kete status nuk lejohet."
+                );
+              }
+
+               $raporti->setStatusi($statusiRi);
+
+    return $this->repository->update($raporti);
+
+        }
         
 }

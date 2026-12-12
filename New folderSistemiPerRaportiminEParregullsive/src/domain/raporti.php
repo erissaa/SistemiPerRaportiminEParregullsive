@@ -68,13 +68,15 @@ class Raporti
         int $kategoriaId
 
     ) : void (
-        
+
         $this->titulli = $titulli;
         $this -> description= $description;
         $this -> lokacioni = $lokacioni;
         $this ->kategoriaId = $kategoriaId;
     )
 
-
+    public function setStatusi(string $statusi): void {
+        $this -> statusi= $statusi;
+    }
     
     }
