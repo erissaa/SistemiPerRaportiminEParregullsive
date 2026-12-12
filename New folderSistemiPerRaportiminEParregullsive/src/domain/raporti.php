@@ -49,6 +49,10 @@ class Raporti
     {
         return $this->statusi;
     }
+    public function getCitizenId(): int
+    {
+        return $this->citizenId;
+    }
 
 
 
