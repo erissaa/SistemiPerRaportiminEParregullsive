@@ -54,8 +54,26 @@ class Raporti
         return $this->citizenId;
     }
 
+    public function getKategoriaId(): int 
+    {
+        return $this->kategoriaId;
 
+    }
+    
 
+    public function editDetails(
+        string $titulli,
+        string $description,
+        string $lokacioni,
+        int $kategoriaId
+
+    ) : void (
+        
+        $this->titulli = $titulli;
+        $this -> description= $description;
+        $this -> lokacioni = $lokacioni;
+        $this ->kategoriaId = $kategoriaId;
+    )
 
 
     

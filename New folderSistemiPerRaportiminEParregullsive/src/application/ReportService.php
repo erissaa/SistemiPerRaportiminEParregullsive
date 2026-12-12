@@ -83,4 +83,70 @@ class ReportService
         }
         return $this->repository->delete($id);
     }
+
+    public function editReport(
+        int $id,
+        int $citizenId,
+        string $titulli,
+        string $description,
+        string $lokacioni,
+        int $kategoriaId
+    ) : bool {
+        $raporti = $this -> getReport($id, $citizenId);
+
+        if ($raporti ->getStatus ()!== ReportStatus :: PENDING){
+            throw new RunTimeException(
+                "Ky raportim nuk mund te modifikohet."
+            );
+        }
+
+        if(
+            trim($titulli)=== ''||
+            trim($description) === ''||
+            trim($lokacioni) ===''||
+            $kategoriaId <=0
+        ){
+            throw new InvalidArgumentException(
+                "Te dhenat e raportimit jane te pavlefshme."
+            );
+        }
+
+        $raporti ->editDetails(
+            $titulli,
+            $description,
+            $lokacioni,
+            $kategoriaId
+        );
+
+        return $this->repository -> update($raporti);
+    }
+
+    public function filterReports(
+        int $citizenId,
+        ?int $kategoriaId =null,
+        ?string $statusi =null
+    ): array{
+        $raportet = $this-> getCitizenReports ($citizenId);
+        $rezultati = [];
+
+        foreach ($raportet as $raporti){
+
+          
+               if(
+                $kategoriaId !== null &&
+                $raporti -> getKategoriaId () !== $kategoriaId 
+               ){
+                continue;
+               }
+
+               if(
+                $statusi !== null &&
+                $raporti ->getStatusi() !== $statusi
+               ){
+                continue;
+               }
+               $rezultati [] = $raporti;
+        }
+    }
+        
 }
