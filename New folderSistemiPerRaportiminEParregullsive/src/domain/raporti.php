@@ -1,20 +1,19 @@
-
 <?php
+
 require_once __DIR__ . '/ReportStatus.php';
 
 class Raporti
 {
     private ?int $raportiId = null;
     private string $titulli;
-    private string $descriptiondescription;
+    private string $description;
     private string $lokacioni;
     private ?string $photo;
     private DateTimeImmutable $createdAt;
-    private String $statusi;
+    private string $statusi;
     private string $prioriteti;
     private int $citizenId;
     private int $kategoriaId;
-
 
     public function __construct(
         string $titulli,
@@ -22,61 +21,88 @@ class Raporti
         string $lokacioni,
         int $citizenId,
         int $kategoriaId,
-        ?string $photo = null
-    )
- {
+        ?string $photo = null,
+        ?int $raportiId = null,
+        ?DateTimeImmutable $createdAt = null,
+        string $statusi = ReportStatus::PENDING,
+        string $prioriteti = "Normal"
+    ) {
+        $this->raportiId = $raportiId;
         $this->titulli = $titulli;
         $this->description = $description;
         $this->lokacioni = $lokacioni;
         $this->citizenId = $citizenId;
         $this->kategoriaId = $kategoriaId;
         $this->photo = $photo;
-        $this->createdAt = new DateTimeImmutable();
-        $this->statusi = ReportStatus::PENDING;
-        $this->prioriteti = "Normal";
+        $this->createdAt = $createdAt ?? new DateTimeImmutable();
+        $this->statusi = $statusi;
+        $this->prioriteti = $prioriteti;
     }
-    
-        public function getRaportiId(): ?int
+
+    public function getRaportiId(): ?int
     {
         return $this->raportiId;
     }
 
-        public function getTitulli() : ?int
+    public function getTitulli(): string
     {
-        return $this->raportiId;
+        return $this->titulli;
     }
+
+    public function getDescription(): string
+    {
+        return $this->description;
+    }
+
+    public function getLokacioni(): string
+    {
+        return $this->lokacioni;
+    }
+
+    public function getPhoto(): ?string
+    {
+        return $this->photo;
+    }
+
+    public function getCreatedAt(): DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
     public function getStatusi(): string
     {
         return $this->statusi;
     }
+
+    public function getPrioriteti(): string
+    {
+        return $this->prioriteti;
+    }
+
     public function getCitizenId(): int
     {
         return $this->citizenId;
     }
 
-    public function getKategoriaId(): int 
+    public function getKategoriaId(): int
     {
         return $this->kategoriaId;
-
     }
-    
 
     public function editDetails(
         string $titulli,
         string $description,
         string $lokacioni,
         int $kategoriaId
-
-    ) : void (
-
+    ): void {
         $this->titulli = $titulli;
-        $this -> description= $description;
-        $this -> lokacioni = $lokacioni;
-        $this ->kategoriaId = $kategoriaId;
-    )
+        $this->description = $description;
+        $this->lokacioni = $lokacioni;
+        $this->kategoriaId = $kategoriaId;
+    }
 
-    public function setStatusi(string $statusi): void {
-        $this -> statusi= $statusi;
+    public function setStatusi(string $statusi): void
+    {
+        $this->statusi = $statusi;
     }
-    
-    }
+}
