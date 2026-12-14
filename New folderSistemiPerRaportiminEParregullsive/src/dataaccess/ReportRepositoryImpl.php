@@ -29,7 +29,7 @@ class ReportRepositoryImpl implements ReportRepository{
             $raporti->getPrioriteti(),
             $raporti->getCitizenId(),
             $raporti->getKategoriaId()
-        ])
+        ]);
 
         return (int) $this->connection->lastInsertId();
     }
