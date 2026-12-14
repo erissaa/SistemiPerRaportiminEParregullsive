@@ -1,0 +1,89 @@
+
+<?php
+
+require_once __DIR__ . '/../application/ReportService.php';
+
+class ReportController
+{
+    private ReportService $service;
+
+    public function __construct(ReportService $service)
+    {
+        $this->service = $service;
+    }
+
+    public function createReport(
+        string $titulli,
+        string $description,
+        string $lokacioni,
+        int $citizenId,
+        int $kategoriaId,
+        ?string $photo = null
+    ): int {
+        return $this->service->createReport(
+            $titulli,
+            $description,
+            $lokacioni,
+            $citizenId,
+            $kategoriaId,
+            $photo
+        );
+    }
+
+    public function viewReport(
+        int $id,
+        int $citizenId
+    ): Raporti {
+        return $this->service->getReport(
+            $id,
+            $citizenId
+        );
+    }
+
+    public function listReports(int $citizenId): array
+    {
+        return $this->service->getCitizenReports(
+            $citizenId
+        );
+    }
+
+    public function editReport(
+        int $id,
+        int $citizenId,
+        string $titulli,
+        string $description,
+        string $lokacioni,
+        int $kategoriaId
+    ): bool {
+        return $this->service->editReport(
+            $id,
+            $citizenId,
+            $titulli,
+            $description,
+            $lokacioni,
+            $kategoriaId
+        );
+    }
+
+    public function deleteReport(
+        int $id,
+        int $citizenId
+    ): bool {
+        return $this->service->deleteReport(
+            $id,
+            $citizenId
+        );
+    }
+
+    public function filterReports(
+        int $citizenId,
+        ?int $kategoriaId = null,
+        ?string $statusi = null
+    ): array {
+        return $this->service->filterReports(
+            $citizenId,
+            $kategoriaId,
+            $statusi
+        );
+    }
+}
