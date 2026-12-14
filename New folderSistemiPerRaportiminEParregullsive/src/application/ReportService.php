@@ -1,6 +1,8 @@
+
 <?php
-require_once __DIR__ . '/../../domain/Raporti.php';
-require_once __DIR__ . '/../../domain/RepostRepository.php';
+
+require_once __DIR__ . '/../domain/raporti.php';
+require_once __DIR__ . '/../domain/ReportRepository.php';
 
 class ReportService
 {
@@ -8,7 +10,7 @@ class ReportService
 
     public function __construct(ReportRepository $repository)
     {
-        $this->repository =$repository;
+        $this->repository = $repository;
     }
 
     public function createReport(
@@ -17,22 +19,21 @@ class ReportService
         string $lokacioni,
         int $citizenId,
         int $kategoriaId,
-        ?string $photo =null
+        ?string $photo = null
     ): int {
-        if(trim($titulli)===''){
+        if (
+            trim($titulli) === '' ||
+            trim($description) === '' ||
+            trim($lokacioni) === ''
+        ) {
             throw new InvalidArgumentException(
-                "Titulli nuk mund te jete i zbrazet."
+                "Te dhenat e raportimit jane te detyrueshme."
             );
         }
 
-        if(trimt($lokacioni)===""){
+        if ($citizenId <= 0 || $kategoriaId <= 0) {
             throw new InvalidArgumentException(
-                "Lokacioni eshte i detyrueshem"
-            );
-        }
-        if($citizenId<= || $kategoriaId <=){
-            throw new InvalidArgumentException(
-                'ID e qytetarit ose kategorise eshte e pavlefshme.'
+                "ID e qytetarit ose kategorise eshte e pavlefshme."
             );
         }
 
@@ -46,41 +47,42 @@ class ReportService
         );
 
         return $this->repository->save($raporti);
-
-
     }
+
     public function getCitizenReports(int $citizenId): array
     {
-        return $this-> repository ->findByCitizen($citizenId);
-
+        return $this->repository->findByCitizen($citizenId);
     }
+
     public function getReport(int $id, int $citizenId): Raporti
     {
-        $raporti =$this->repository ->findById($id);
+        $raporti = $this->repository->findById($id);
 
-        if($raporti ====null){
-            throw new RunTimeException(
+        if ($raporti === null) {
+            throw new RuntimeException(
                 "Raportimi nuk ekziston."
             );
-
         }
 
-        if($raporti ->getCitizenId()!==$citizenId){
-            throw new RunTimeException(
+        if ($raporti->getCitizenId() !== $citizenId) {
+            throw new RuntimeException(
                 "Nuk keni autorizim per kete raportim."
             );
         }
+
         return $raporti;
     }
 
-    public function deleteReport(int $id, $citizenId); boolval{
+    public function deleteReport(int $id, int $citizenId): bool
+    {
         $raporti = $this->getReport($id, $citizenId);
 
-        if($raporti -> getStatusi()!== ReportStatus : : PENDING){
-            throw new RunTimeException(
+        if ($raporti->getStatusi() !== ReportStatus::PENDING) {
+            throw new RuntimeException(
                 "Ky raportim nuk mund te fshihet."
             );
         }
+
         return $this->repository->delete($id);
     }
 
@@ -91,113 +93,110 @@ class ReportService
         string $description,
         string $lokacioni,
         int $kategoriaId
-    ) : bool {
-        $raporti = $this -> getReport($id, $citizenId);
+    ): bool {
+        $raporti = $this->getReport($id, $citizenId);
 
-        if ($raporti ->getStatus ()!== ReportStatus :: PENDING){
-            throw new RunTimeException(
+        if ($raporti->getStatusi() !== ReportStatus::PENDING) {
+            throw new RuntimeException(
                 "Ky raportim nuk mund te modifikohet."
             );
         }
 
-        if(
-            trim($titulli)=== ''||
-            trim($description) === ''||
-            trim($lokacioni) ===''||
-            $kategoriaId <=0
-        ){
+        if (
+            trim($titulli) === '' ||
+            trim($description) === '' ||
+            trim($lokacioni) === '' ||
+            $kategoriaId <= 0
+        ) {
             throw new InvalidArgumentException(
                 "Te dhenat e raportimit jane te pavlefshme."
             );
         }
 
-        $raporti ->editDetails(
+        $raporti->editDetails(
             $titulli,
             $description,
             $lokacioni,
             $kategoriaId
         );
 
-        return $this->repository -> update($raporti);
+        return $this->repository->update($raporti);
     }
 
     public function filterReports(
         int $citizenId,
-        ?int $kategoriaId =null,
-        ?string $statusi =null
-    ): array{
-        $raportet = $this-> getCitizenReports ($citizenId);
+        ?int $kategoriaId = null,
+        ?string $statusi = null
+    ): array {
+        $raportet = $this->getCitizenReports($citizenId);
         $rezultati = [];
 
-        foreach ($raportet as $raporti){
-
-          
-               if(
+        foreach ($raportet as $raporti) {
+            if (
                 $kategoriaId !== null &&
-                $raporti -> getKategoriaId () !== $kategoriaId 
-               ){
+                $raporti->getKategoriaId() !== $kategoriaId
+            ) {
                 continue;
-               }
+            }
 
-               if(
+            if (
                 $statusi !== null &&
-                $raporti ->getStatusi() !== $statusi
-               ){
+                $raporti->getStatusi() !== $statusi
+            ) {
                 continue;
-               }
-               $rezultati [] = $raporti;
+            }
+
+            $rezultati[] = $raporti;
         }
+
+        return $rezultati;
     }
 
-        public function updateReportStatus(
-            int $id,
-            string $statusiRi
-        ): bool{
-            $raporti = $this ->repository -> findById($id);
+    public function updateReportStatus(
+        int $id,
+        string $statusiRi
+    ): bool {
+        $raporti = $this->repository->findById($id);
 
-            if ($raporti ====null){
-                throw new RunTimeException(
-                    "Raportimi nuk ekziston."
-                );
-
-            }
-            
-            $kalimet =[
-                ReportStatus:: PENDING =>[
-                    ReportStatus:: APPROVED,
-                    ReportStatus:: REJECTED
-                ],
-                ReportStatus :: APPROVED =>[
-                    ReportStatus:: ASSIGNED
-                ],
-                ReportStatus :: ASSIGNED=>{
-                    ReportStatus:: IN_PROGRESS
-                },
-                ReportStatus:: IN_PROGRESS =>[
-                    ReportStatus ::RESOLVED
-                ],
-                ReportStatus :: RESOLVED=>[
-                    ReportStatus :: CLOSED
-                ]
-            ];
-
-            $statusiAktual =$raporti ->getStatus();
-
-              if(!in_array(
-              {
-                $statusiRi,
-                $kalimet[$statusiAktual]?? [],
-                true
-              )){
-                throw new RunTimeException(
-                    "Kalimi ne kete status nuk lejohet."
-                );
-              }
-
-               $raporti->setStatusi($statusiRi);
-
-    return $this->repository->update($raporti);
-
+        if ($raporti === null) {
+            throw new RuntimeException(
+                "Raportimi nuk ekziston."
+            );
         }
-        
+
+        $kalimet = [
+            ReportStatus::PENDING => [
+                ReportStatus::APPROVED,
+                ReportStatus::REJECTED
+            ],
+            ReportStatus::APPROVED => [
+                ReportStatus::ASSIGNED
+            ],
+            ReportStatus::ASSIGNED => [
+                ReportStatus::IN_PROGRESS
+            ],
+            ReportStatus::IN_PROGRESS => [
+                ReportStatus::RESOLVED
+            ],
+            ReportStatus::RESOLVED => [
+                ReportStatus::CLOSED
+            ]
+        ];
+
+        $statusiAktual = $raporti->getStatusi();
+
+        if (!in_array(
+            $statusiRi,
+            $kalimet[$statusiAktual] ?? [],
+            true
+        )) {
+            throw new RuntimeException(
+                "Kalimi ne kete status nuk lejohet."
+            );
+        }
+
+        $raporti->setStatusi($statusiRi);
+
+        return $this->repository->update($raporti);
+    }
 }

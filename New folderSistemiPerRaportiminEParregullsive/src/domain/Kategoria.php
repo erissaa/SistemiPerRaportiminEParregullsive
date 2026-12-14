@@ -21,7 +21,7 @@ class Kategoria
         return $this->kategoriaId;
     }
 
-    public function getEmri(): stream_set_blocking
+    public function getEmri(): string
     {
         return $this->emri;
     }

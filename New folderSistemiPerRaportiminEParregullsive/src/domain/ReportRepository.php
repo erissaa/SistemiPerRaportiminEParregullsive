@@ -1,7 +1,7 @@
 
 <?php
 
-require_once __DIR__ . '/Raporti.php';
+require_once __DIR__ . '/raporti.php';
 
 interface ReportRepository
 {
