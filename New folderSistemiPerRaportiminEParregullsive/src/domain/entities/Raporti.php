@@ -1,6 +1,10 @@
 <?php
 
+namespace Domain\Entities;
+
 require_once __DIR__ . '/ReportStatus.php';
+
+use DateTimeImmutable;
 
 class Raporti
 {
