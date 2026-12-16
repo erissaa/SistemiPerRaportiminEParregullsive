@@ -1,0 +1,52 @@
+<?php
+
+class NotificationRepository
+{
+    private PDO $db;
+
+    public function __construct(PDO $db)
+    {
+        $this->db = $db;
+    }
+
+    public function create(
+        int $citizenId,
+        int $reportId,
+        string $message
+    ): bool {
+        $sql = "INSERT INTO notifications
+                (citizen_id, report_id, message)
+                VALUES (?, ?, ?)";
+
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([
+            $citizenId,
+            $reportId,
+            $message
+        ]);
+    }
+
+    public function getByCitizen(int $citizenId): array
+    {
+        $sql = "SELECT * FROM notifications
+                WHERE citizen_id = ?
+                ORDER BY created_at DESC";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([$citizenId]);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function markAsRead(int $id, int $citizenId): bool
+    {
+        $sql = "UPDATE notifications
+                SET status = 'READ', read_at = NOW()
+                WHERE id = ? AND citizen_id = ?";
+
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([$id, $citizenId]);
+    }
+}
