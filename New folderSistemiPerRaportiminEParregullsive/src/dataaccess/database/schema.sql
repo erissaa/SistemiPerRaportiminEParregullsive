@@ -61,3 +61,13 @@ CREATE TABLE intervention (
     FOREIGN KEY (employeeId)
         REFERENCES employee(employeeId)
 );
+
+CREATE TABLE notifications (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    citizen_id INT NOT NULL,
+    report_id INT NOT NULL,
+    message TEXT NOT NULL,
+    status VARCHAR(20) DEFAULT 'UNREAD',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    read_at TIMESTAMP NULL
+);
