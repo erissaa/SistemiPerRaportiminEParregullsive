@@ -1,5 +1,10 @@
 <?php
 
+namespace DataAccess\Database;
+
+use PDO;
+use RuntimeException;
+
 class DatabaseConnection{
     public static function getConnection():PDO{
         $host = "127.0.0.1";
@@ -8,7 +13,7 @@ class DatabaseConnection{
         $password = getenv("M1_DB_PASSWORD");
 
         if($password === false){
-            throw new RunTimeException(
+            throw new RuntimeException(
                 "Database password is not configured."
             );       }
 

@@ -1,9 +1,11 @@
 <?php
 
-class Kategoria 
+namespace Domain\Entities;
+
+class Kategoria
 {
     private ?int $kategoriaId =null;
-    private String $emri;
+    private string $emri;
     private string $description;
 
 

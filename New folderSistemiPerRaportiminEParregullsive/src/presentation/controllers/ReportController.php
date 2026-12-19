@@ -1,7 +1,12 @@
 
 <?php
 
-require_once __DIR__ . '/../application/ReportService.php';
+namespace Presentation\Controllers;
+
+require_once __DIR__ . '/../../application/services/ReportService.php';
+
+use Application\Services\ReportService;
+use Domain\Entities\Raporti;
 
 class ReportController
 {

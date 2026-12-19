@@ -1,7 +1,11 @@
 
 <?php
 
-require_once __DIR__ . '/raporti.php';
+namespace Domain\Repositories;
+
+require_once __DIR__ . '/../entities/Raporti.php';
+
+use Domain\Entities\Raporti;
 
 interface ReportRepository
 {

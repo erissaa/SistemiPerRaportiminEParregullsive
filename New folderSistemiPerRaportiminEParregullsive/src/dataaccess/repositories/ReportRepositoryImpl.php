@@ -1,7 +1,15 @@
 <?php
 
-require_once __DIR__ . '/../domain/ReportRepository.php';
-require_once __DIR__ . '/DatabaseConnection.php';
+namespace DataAccess\Repositories;
+
+require_once __DIR__ . '/../../domain/repositories/ReportRepository.php';
+require_once __DIR__ . '/../database/DatabaseConnection.php';
+
+use DataAccess\Database\DatabaseConnection;
+use Domain\Entities\Raporti;
+use Domain\Repositories\ReportRepository;
+use DateTimeImmutable;
+use PDO;
 
 class ReportRepositoryImpl implements ReportRepository{
     private PDO $connection;

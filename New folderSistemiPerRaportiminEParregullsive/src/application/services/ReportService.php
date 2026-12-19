@@ -1,8 +1,17 @@
 
 <?php
 
-require_once __DIR__ . '/../domain/raporti.php';
-require_once __DIR__ . '/../domain/ReportRepository.php';
+namespace Application\Services;
+
+require_once __DIR__ . '/../../domain/entities/Raporti.php';
+require_once __DIR__ . '/../../domain/entities/ReportStatus.php';
+require_once __DIR__ . '/../../domain/repositories/ReportRepository.php';
+
+use Domain\Entities\Raporti;
+use Domain\Entities\ReportStatus;
+use Domain\Repositories\ReportRepository;
+use InvalidArgumentException;
+use RuntimeException;
 
 class ReportService
 {
