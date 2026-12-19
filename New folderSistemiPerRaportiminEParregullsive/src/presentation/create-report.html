@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raportim i ri | Qyteti Im</title>
+    <link rel="stylesheet" href="reports.css">
+</head>
+
+<body>
+
+    <header>
+    <div class="header-content">
+        <div class="brand">
+            <strong>QYTETI IM </strong>
+            <span>Platforma e raportimeve</span>
+
+         </div>
+         <nav>
+            <span>Ballina</span>
+            <span>Raportimet e mia </span>
+            <a href="create-report.html" class="active">
+                    Raporto
+                </a>
+                </nav>
+                </div>
+                </header>
+
+
+        <main
+    <div class="breadcrumb">
+            Ballina / Raportimet / Raportim i ri
+        </div>
+
+        <h1>Raportim i ri</h1>
+
+        <p class="intro">
+            Plotësoni të dhënat për problemin që
+            dëshironi të raportoni.
+        </p>
+
+        <div class="report-layout">
+
+            <form id="reportForm">
+
+                <label for="titulli">Titulli *</label>
+                <input type="text" id="titulli"
+                       name="titulli" maxlength="150"
+                       placeholder="P.sh. Gropë në rrugë"
+                       required>
+
+                <label for="kategoriaId">Kategoria *</label>
+                <select id="kategoriaId"
+                        name="kategoriaId" required>
+
+                    <option value="">Zgjidh kategorinë</option>
+                    <option value="1">Infrastruktura</option>
+                    <option value="2">Mbeturinat</option>
+                    <option value="3">Ndriçimi publik</option>
+                    <option value="4">Ujësjellësi</option>
+                    <option value="5">Tjera</option>
+
+                </select>
+
+                <label for="lokacioni">Lokacioni *</label>
+                <input type="text" id="lokacioni"
+                       name="lokacioni" maxlength="255"
+                       placeholder="Lagjja, rruga..."
+                       required>
+
+                <label for="description">Përshkrimi *</label>
+                <textarea id="description"
+                          name="description"
+                          rows="6"
+                          placeholder="Detajet e problemit"
+                          required></textarea>
+
+                <label for="photo">Fotografia (opsionale)</label>
+                <input type="file" id="photo"
+                       name="photo" accept="image/*">
+
+                <div class="form-actions">
+                    <button type="reset" class="cancel">
+                        Pastro
+                    </button>
+
+                    <button type="submit" class="submit" disabled>
+                        Dërgo raportimin
+                    </button>
+                </div>
+
+            </form>
+
+            <aside>
+                <h3>Para se të raportoni</h3>
+
+                <ul>
+                    <li>Përshkruani problemin sa më qartë.</li>
+                    <li>Specifikoni lokacionin e saktë.</li>
+                    <li>Zgjidhni kategorinë përkatëse.</li>
+                    <li>Bashkëngjitni një fotografi nëse keni mundësi.</li>
+                </ul>
+
+                <hr>
+
+                <p>
+                    Fushat e shënuara me * janë
+                    të detyrueshme.
+                </p>
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 Qyteti Im — Sistemi për raportimin e parregullsive
+    </footer>
+
+</body>
+</html>
+</body>
