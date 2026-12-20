@@ -292,6 +292,33 @@ function openReport(report, editable) {
     saveReport.hidden = !editMode;
     editMessage.textContent = "";
 
+
+
+    const reportPhoto = document.getElementById("reportPhoto");
+const photoMessage = document.getElementById("photoMessage");
+
+reportPhoto.hidden = true;
+reportPhoto.removeAttribute("src");
+photoMessage.textContent = "";
+
+reportPhoto.onload = function () {
+    reportPhoto.hidden = false;
+};
+
+reportPhoto.onerror = function () {
+    reportPhoto.hidden = true;
+    photoMessage.textContent = "Fotografia nuk mund të ngarkohet.";
+};
+
+if (report.hasPhoto) {
+
+    reportPhoto.src =
+        "report-api.php?action=photo&id=" + report.id;
+
+} else {
+
+    photoMessage.textContent = "Nuk ka fotografi.";
+}
     reportDialog.showModal();
 }
 

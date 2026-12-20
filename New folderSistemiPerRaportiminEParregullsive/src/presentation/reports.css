@@ -477,3 +477,17 @@ button {
     background-color: #f4f4f0;
     color: #25343c;
 }
+
+#reportPhoto {
+    width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+    margin-top: 10px;
+    border: 1px solid #d9dedc;
+    border-radius: 3px;
+}
+
+#photoMessage {
+    font-size: 13px;
+    color: #66737a;
+}

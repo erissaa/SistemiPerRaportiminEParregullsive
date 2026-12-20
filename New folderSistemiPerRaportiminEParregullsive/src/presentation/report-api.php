@@ -60,6 +60,7 @@ try{
             $result[]=[
                 'id'=>$category->getKategoriaId(),
                 'emri'=>$category->getEmri()
+                'hasPhoto' => $raporti->getPhoto() !== null,
             ];
         }
 
@@ -196,6 +197,43 @@ if (
         'success' => $success,
         'message' => $message
     ]);
+
+    exit;
+}
+if ($method === 'GET' && $action === 'photo') {
+
+    $id = (int) ($_GET['id'] ?? 0);
+
+    if ($id <= 0) {
+        http_response_code(400);
+        exit;
+    }
+
+    $raporti = $controller->viewReport($id, $citizenId);
+
+    $fileName = $raporti->getPhoto();
+
+    $path = $fileName !== null
+        ? $photoService->getPath($fileName)
+        : null;
+
+    if ($path === null) {
+        http_response_code(404);
+        exit;
+    }
+
+    $mimeType = (new finfo(FILEINFO_MIME_TYPE))->file($path);
+
+    if (!in_array($mimeType, ['image/jpeg', 'image/png', 'image/webp'], true)) {
+        http_response_code(404);
+        exit;
+    }
+
+    header('Content-Type: ' . $mimeType);
+    header('Cache-Control: private, no-store');
+    header('X-Content-Type-Options: nosniff');
+
+    readfile($path);
 
     exit;
 }
