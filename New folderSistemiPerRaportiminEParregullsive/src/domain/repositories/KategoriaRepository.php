@@ -2,7 +2,7 @@
 
 namespace Domain\Repositories;
 
-require_once__DIR__ . '/../entities/Kategoria.php';
+require_once __DIR__ . '/../entities/Kategoria.php';
 
 use Domain\Entities\Kategoria;
 
