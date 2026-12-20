@@ -6,6 +6,8 @@ namespace Application\Services;
 require_once __DIR__ . '/../../domain/entities/Raporti.php';
 require_once __DIR__ . '/../../domain/entities/ReportStatus.php';
 require_once __DIR__ . '/../../domain/repositories/ReportRepository.php';
+require_once __DIR__ . '/PhotoUploadService.php';
+require_once __DIR__ . '/KategoriaService.php';
 
 use Domain\Entities\Raporti;
 use Domain\Entities\ReportStatus;
@@ -16,47 +18,65 @@ use RuntimeException;
 class ReportService
 {
     private ReportRepository $repository;
+    private PhotoUploadService $photoService;
+    private KategoriaService $kategoriaService;
 
-    public function __construct(ReportRepository $repository)
+    public function __construct(ReportRepository $repository, PhotoUploadService $photoService, KategoriaService $kategoriaService)
     {
         $this->repository = $repository;
+        $this->photoService = $photoService;
+        $this->kategoriaService = $kategoriaService;
     }
 
     public function createReport(
-        string $titulli,
-        string $description,
-        string $lokacioni,
-        int $citizenId,
-        int $kategoriaId,
-        ?string $photo = null
-    ): int {
-        if (
-            trim($titulli) === '' ||
-            trim($description) === '' ||
-            trim($lokacioni) === ''
-        ) {
-            throw new InvalidArgumentException(
-                "Te dhenat e raportimit jane te detyrueshme."
-            );
-        }
+    string $titulli,
+    string $description,
+    string $lokacioni,
+    int $citizenId,
+    int $kategoriaId,
+    array $photo
+): int {
+    if (
+        trim($titulli) === '' ||
+        trim($description) === '' ||
+        trim($lokacioni) === ''
+    ) {
+        throw new InvalidArgumentException(
+            "Te dhenat e raportimit jane te detyrueshme."
+        );
+    }
 
-        if ($citizenId <= 0 || $kategoriaId <= 0) {
-            throw new InvalidArgumentException(
-                "ID e qytetarit ose kategorise eshte e pavlefshme."
-            );
-        }
+    if ($citizenId <= 0 || $kategoriaId <= 0) {
+        throw new InvalidArgumentException(
+            "ID e qytetarit ose kategorise eshte e pavlefshme."
+        );
+    }
 
+    if ($this->kategoriaService->getCategory($kategoriaId) === null) {
+        throw new InvalidArgumentException(
+            "Kategoria nuk ekziston."
+        );
+    }
+
+    $fileName = $this->photoService->store($photo);
+
+    try {
         $raporti = new Raporti(
-            $titulli,
-            $description,
-            $lokacioni,
+            trim($titulli),
+            trim($description),
+            trim($lokacioni),
             $citizenId,
             $kategoriaId,
-            $photo
+            $fileName
         );
 
         return $this->repository->save($raporti);
+
+    } catch (\Throwable $e) {
+        $this->photoService->remove($fileName);
+        throw $e;
     }
+}
 
     public function getCitizenReports(int $citizenId): array
     {
@@ -92,7 +112,13 @@ class ReportService
             );
         }
 
-        return $this->repository->delete($id);
+        $deleted = $this->repository->delete($id);
+
+if ($deleted && $raporti->getPhoto() !== null) {
+    $this->photoService->remove($raporti->getPhoto());
+}
+
+return $deleted;
     }
 
     public function editReport(
@@ -103,6 +129,11 @@ class ReportService
         string $lokacioni,
         int $kategoriaId
     ): bool {
+        if ($this->kategoriaService->getCategory($kategoriaId) === null) {
+    throw new InvalidArgumentException(
+        "Kategoria nuk ekziston."
+    );
+}
         $raporti = $this->getReport($id, $citizenId);
 
         if ($raporti->getStatusi() !== ReportStatus::PENDING) {
