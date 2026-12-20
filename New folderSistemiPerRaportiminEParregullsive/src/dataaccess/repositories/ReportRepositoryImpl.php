@@ -51,21 +51,19 @@ class ReportRepositoryImpl implements ReportRepository{
         return $row ? $this->mapToReport($row): null;
     }
 
-    public function findByCitizen(int $citizenId): array{
-        $stmt = $this->connection->prepare(
-            "SELECT * FROM raporti WHERE citizenId = ?"
-        );
+    public function findByCitizen(int $citizenId): array
+{
+    $stmt = $this->connection->prepare(
+        "SELECT * FROM raporti WHERE citizenId = ?"
+    );
 
-        $stmt->execute([$citizenId]);
+    $stmt->execute([$citizenId]);
 
-        $stmt->execute([$citizenId]);
-
-        return array_map(
-            [
-                $this, 'mapToReport'
-            ], $stmt->fetchAll()
-        );
-    }
+    return array_map(
+        [$this, 'mapToReport'],
+        $stmt->fetchAll()
+    );
+}
 
     public function findByCategory(int $kategoriaId): array {
         $stmt =$this->connection->prepare(

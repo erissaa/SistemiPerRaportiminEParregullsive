@@ -109,4 +109,4 @@ class Raporti
     {
         $this->statusi = $statusi;
     }
-}>>>> 4b4e3eaea2f5d5445451b4bec7ab7a6953f66a26
+}
