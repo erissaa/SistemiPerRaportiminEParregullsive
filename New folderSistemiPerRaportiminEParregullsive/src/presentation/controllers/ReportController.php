@@ -1,39 +1,42 @@
-
 <?php
 
 namespace Presentation\Controllers;
 
-require_once __DIR__ . '/../../application/services/ReportService.php';
+require_once __DIR__ . '/../../application/application/ReportService.php';
+require_once __DIR__ . '/../../application/application/KategoriaService.php';
 
 use Application\Services\ReportService;
+use Application\Services\KategoriaService;
 use Domain\Entities\Raporti;
 
 class ReportController
 {
     private ReportService $service;
+    private KategoriaService $kategoriaService;
 
-    public function __construct(ReportService $service)
+    public function __construct(ReportService $service, KategoriaService $kategoriaService)
     {
         $this->service = $service;
+        $this->kategoriaService = $kategoriaService;
     }
 
     public function createReport(
-        string $titulli,
-        string $description,
-        string $lokacioni,
-        int $citizenId,
-        int $kategoriaId,
-        ?string $photo = null
-    ): int {
-        return $this->service->createReport(
-            $titulli,
-            $description,
-            $lokacioni,
-            $citizenId,
-            $kategoriaId,
-            $photo
-        );
-    }
+    string $titulli,
+    string $description,
+    string $lokacioni,
+    int $citizenId,
+    int $kategoriaId,
+    array $photo
+): int {
+    return $this->service->createReport(
+        $titulli,
+        $description,
+        $lokacioni,
+        $citizenId,
+        $kategoriaId,
+        $photo
+    );
+}
 
     public function viewReport(
         int $id,
@@ -90,5 +93,9 @@ class ReportController
             $kategoriaId,
             $statusi
         );
+    }
+
+    public function listCategories(): array {
+        return $this->kategoriaService->getCategories();
     }
 }
