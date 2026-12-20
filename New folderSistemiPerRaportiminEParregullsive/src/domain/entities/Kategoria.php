@@ -4,19 +4,19 @@ namespace Domain\Entities;
 
 class Kategoria
 {
-    private ?int $kategoriaId =null;
+    private ?int $kategoriaId;
     private string $emri;
     private string $description;
 
-
     public function __construct(
         string $emri,
-        string $description
-    ){
-        $this->emri =$emri;
-        $this-> description =$description;
+        string $description,
+        ?int $kategoriaId = null
+    ) {
+        $this->emri = $emri;
+        $this->description = $description;
+        $this->kategoriaId = $kategoriaId;
     }
-
 
     public function getKategoriaId(): ?int
     {
@@ -27,14 +27,9 @@ class Kategoria
     {
         return $this->emri;
     }
+
     public function getDescription(): string
     {
         return $this->description;
     }
-
-
-
-
-
-
 }
