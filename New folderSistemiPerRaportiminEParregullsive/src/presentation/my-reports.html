@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raportimet e mia | Qyteti Im</title>
+    <link rel="stylesheet" href="reports.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">QI</div>
+            <div>
+                <h2>Qyteti im</h2>
+                <p>Portali i qytetarëve</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="create-report.html">
+                + Raporto një problem
+            </a>
+
+            <a href="my-reports.html" class="active">
+                Raportimet e mia
+            </a>
+        </nav>
+
+    </aside>
+
+    <main class="workspace">
+
+        <header class="topbar">
+            <span>Raportimet / Raportimet e mia</span>
+            <span>Prishtinë</span>
+        </header>
+
+        <div class="page-heading">
+            <h1>Raportimet e mia</h1>
+            <p>Menaxho dhe përcill statusin e raportimeve të tua.</p>
+        </div>
+
+        <div class="reports-content">
+
+            <div class="reports-toolbar">
+
+                <div class="filter-group">
+
+                    <label for="categoryFilter">Kategoria</label>
+
+                    <select id="categoryFilter">
+                        <option value="">Të gjitha kategoritë</option>
+                    </select>
+
+                </div>
+
+                <div class="filter-group">
+
+                    <label for="statusFilter">Statusi</label>
+
+                    <select id="statusFilter">
+                        <option value="">Të gjitha statuset</option>
+                        <option value="Pending">Në pritje</option>
+                        <option value="Approved">Miratuar</option>
+                        <option value="Rejected">Refuzuar</option>
+                        <option value="Assigned">Caktuar</option>
+                        <option value="In Progress">Në proces</option>
+                        <option value="Resolved">Zgjidhur</option>
+                        <option value="Closed">Mbyllur</option>
+                    </select>
+
+                </div>
+
+                <a href="create-report.html" class="new-report">
+                    + Raportim i ri
+                </a>
+
+            </div>
+
+            <p id="reportsMessage" role="status"></p>
+
+            <div class="reports-table-container">
+
+                <table class="reports-table">
+
+                    <thead>
+                        <tr>
+                            <th>Titulli</th>
+                            <th>Kategoria</th>
+                            <th>Lokacioni</th>
+                            <th>Data</th>
+                            <th>Statusi</th>
+                            <th>Veprimet</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportsList"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+    <dialog id="reportDialog">
+
+    <form id="editReportForm">
+
+        <h2 id="dialogTitle">Detajet e raportimit</h2>
+
+        <p id="detailInfo"></p>
+
+        <input type="hidden" id="editId" name="id">
+
+        <label for="editTitle">Titulli</label>
+
+        <input type="text" id="editTitle"
+               name="titulli" maxlength="150" required>
+
+        <label for="editDescription">Përshkrimi</label>
+
+        <textarea id="editDescription"
+                  name="description" rows="5"
+                  maxlength="5000" required></textarea>
+
+        <label for="editLocation">Lokacioni</label>
+
+        <input type="text" id="editLocation"
+               name="lokacioni" maxlength="255" required>
+
+        <label for="editCategory">Kategoria</label>
+
+        <select id="editCategory" name="kategoriaId" required>
+        </select>
+
+        <p id="editMessage" role="status"></p>
+
+        <div class="form-actions">
+
+            <button type="button" id="closeDialog"
+                    class="secondary-button">
+                Mbyll
+            </button>
+
+            <button type="submit" id="saveReport"
+                    class="primary-button">
+                Ruaj ndryshimet
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+    <script src="my-reports.js"></script>
+
+</body>
+</html>

@@ -98,7 +98,107 @@ try{
         ]);
         exit;
     }
+    if ($method === 'GET' && $action === 'list') {
 
+    $kategoriaId = !empty($_GET['kategoriaId'])
+        ? (int) $_GET['kategoriaId']
+        : null;
+
+    $statusi = !empty($_GET['statusi'])
+        ? $_GET['statusi']
+        : null;
+
+    $raportet = $controller->filterReports(
+        $citizenId,
+        $kategoriaId,
+        $statusi
+    );
+
+    $result = [];
+
+    foreach ($raportet as $raporti) {
+
+        $result[] = [
+            'id' => $raporti->getRaportiId(),
+            'titulli' => $raporti->getTitulli(),
+            'description' => $raporti->getDescription(),
+            'lokacioni' => $raporti->getLokacioni(),
+            'kategoriaId' => $raporti->getKategoriaId(),
+            'statusi' => $raporti->getStatusi(),
+            'createdAt' => $raporti->getCreatedAt()->format('d.m.Y')
+        ];
+    }
+
+    echo json_encode([
+        'success' => true,
+        'reports' => $result,
+        'csrf_token' => $_SESSION['csrf_token']
+    ]);
+
+    exit;
+}
+if (
+    $method === 'POST' &&
+    in_array($action, ['edit', 'delete'], true)
+) {
+
+    if (!hash_equals(
+        $_SESSION['csrf_token'],
+        (string) ($_POST['csrf_token'] ?? '')
+    )) {
+        http_response_code(403);
+
+        echo json_encode([
+            'success' => false,
+            'message' => 'Kërkesë e pavlefshme.'
+        ]);
+
+        exit;
+    }
+
+    $id = (int) ($_POST['id'] ?? 0);
+
+    if ($id <= 0) {
+        throw new InvalidArgumentException(
+            'ID e raportimit është e pavlefshme.'
+        );
+    }
+
+    if ($action === 'edit') {
+
+        $success = $controller->editReport(
+            $id,
+            $citizenId,
+            trim($_POST['titulli'] ?? ''),
+            trim($_POST['description'] ?? ''),
+            trim($_POST['lokacioni'] ?? ''),
+            (int) ($_POST['kategoriaId'] ?? 0)
+        );
+
+        $message = "Raportimi u modifikua me sukses.";
+
+    } else {
+
+        $success = $controller->deleteReport(
+            $id,
+            $citizenId
+        );
+
+        $message = "Raportimi u fshi me sukses.";
+    }
+
+    if (!$success) {
+        http_response_code(409);
+        $message = "Veprimi nuk u përfundua.";
+    }
+
+    echo json_encode([
+        'success' => $success,
+        'message' => $message
+    ]);
+
+    exit;
+}
     http_response_code(404);
     echo json_encode([
         'success' => false,
