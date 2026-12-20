@@ -1,124 +1,137 @@
 <!DOCTYPE html>
-
-
 <html lang="sq">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Raportim i ri | Qyteti Im</title>
+    <title>Raporto një problem | Qyteti Im</title>
     <link rel="stylesheet" href="reports.css">
+    <link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 
 <body>
 
-    <header>
-    <div class="header-content">
+    <aside class="sidebar">
+
         <div class="brand">
-            <strong>QYTETI IM </strong>
-            <span>Platforma e raportimeve</span>
+            <div class="brand-mark">QI</div>
+            <div>
+                <h2>Qyteti im</h2>
+                <p>Portali i qytetarëve</p>
+            </div>
+        </div>
 
-         </div>
-         <nav>
-            <span>Ballina</span>
-            <span>Raportimet e mia </span>
+        <nav>
             <a href="create-report.html" class="active">
-                    Raporto
-                </a>
-                </nav>
-                </div>
-                </header>
+                + Raporto një problem
+            </a>
 
+            <a href="my-reports.html">
+                Raportimet e mia
+            </a>
+        </nav>
 
-        <main
-    <div class="breadcrumb">
-            Ballina / Raportimet / Raportim i ri
+    </aside>
+
+    <main class="workspace">
+
+        <header class="topbar">
+            <span>Raportimet / Raportim i ri</span>
+            <span>Prishtinë</span>
+        </header>
+
+        <div class="page-heading">
+            <h1>Raporto një problem</h1>
+            <p>Na trego çfarë nuk funksionon në qytetin tënd.</p>
         </div>
 
-        <h1>Raportim i ri</h1>
+        <form id="reportForm" method="POST"
+              enctype="multipart/form-data">
 
-        <p class="intro">
-            Plotësoni të dhënat për problemin që
-            dëshironi të raportoni.
-        </p>
+            <div class="form-columns">
 
-        <div class="report-layout">
+                <section class="panel">
 
-            <form id="reportForm">
+                    <h2>Detajet e problemit</h2>
 
-                <label for="titulli">Titulli *</label>
-                <input type="text" id="titulli"
-                       name="titulli" maxlength="150"
-                       placeholder="P.sh. Gropë në rrugë"
-                       required>
+                    <fieldset>
+                        <legend>Kategoria *</legend>
+                        <div id="categoryOptions"></div>
+                    </fieldset>
 
-                <label for="kategoriaId">Kategoria *</label>
-                <select id="kategoriaId"
-                        name="kategoriaId" required>
+                    <label for="titulli">Titulli *</label>
+                    <input type="text" id="titulli"
+                           name="titulli" maxlength="150"
+                           placeholder="P.sh. Gropë në rrugë"
+                           required>
 
-                    <option value="">Zgjidh kategorinë</option>
-                    <option value="1">Infrastruktura</option>
-                    <option value="2">Mbeturinat</option>
-                    <option value="3">Ndriçimi publik</option>
-                    <option value="4">Ujësjellësi</option>
-                    <option value="5">Tjera</option>
+                    <label for="description">Përshkrimi *</label>
+                    <textarea id="description"
+                              name="description"
+                              rows="5" maxlength="5000"
+                              required></textarea>
 
-                </select>
+                    <label for="photo">Fotografia *</label>
 
-                <label for="lokacioni">Lokacioni *</label>
-                <input type="text" id="lokacioni"
-                       name="lokacioni" maxlength="255"
-                       placeholder="Lagjja, rruga..."
-                       required>
+                    <div class="upload-area">
+                        <input type="file" id="photo"
+                               name="photo"
+                               accept="image/jpeg,image/png,image/webp"
+                               required>
 
-                <label for="description">Përshkrimi *</label>
-                <textarea id="description"
-                          name="description"
-                          rows="6"
-                          placeholder="Detajet e problemit"
-                          required></textarea>
+                        <small>JPG, PNG ose WebP — maksimumi 5 MB</small>
 
-                <label for="photo">Fotografia (opsionale)</label>
-                <input type="file" id="photo"
-                       name="photo" accept="image/*">
+                        <img id="photoPreview"
+                             alt="Fotografia e zgjedhur" hidden>
+                    </div>
 
-                <div class="form-actions">
-                    <button type="reset" class="cancel">
-                        Pastro
+                </section>
+
+                <section class="panel">
+
+                    <h2>Lokacioni i problemit</h2>
+
+                    <label for="lokacioni">Adresa ose lagjja *</label>
+
+                    <input type="text" id="lokacioni"
+                           name="lokacioni" maxlength="255"
+                           placeholder="Rruga, lagjja..."
+                           required>
+
+                    <div id="map"></div>
+
+                    <p id="mapStatus">
+                        Zgjidh lokacionin në hartë.
+                    </p>
+
+                    <button type="button" id="clearPin" hidden>
+                        Hiq shenjën
                     </button>
 
-                    <button type="submit" class="submit" disabled>
-                        Dërgo raportimin
-                    </button>
-                </div>
+                </section>
 
-            </form>
+            </div>
 
-            <aside>
-                <h3>Para se të raportoni</h3>
+            <p id="reportMessage" role="status"></p>
 
-                <ul>
-                    <li>Përshkruani problemin sa më qartë.</li>
-                    <li>Specifikoni lokacionin e saktë.</li>
-                    <li>Zgjidhni kategorinë përkatëse.</li>
-                    <li>Bashkëngjitni një fotografi nëse keni mundësi.</li>
-                </ul>
+            <div class="form-actions">
 
-                <hr>
+                <button type="reset" class="secondary-button">
+                    Pastro formularin
+                </button>
 
-                <p>
-                    Fushat e shënuara me * janë
-                    të detyrueshme.
-                </p>
-            </aside>
+                <button type="submit" class="primary-button" disabled>
+                    Dërgo raportimin
+                </button>
 
-        </div>
+            </div>
+
+        </form>
 
     </main>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <footer>
-        © 2026 Qyteti Im — Sistemi për raportimin e parregullsive
-    </footer>
+<script src="create-report.js"></script>
 
 </body>
 </html>
-</body>

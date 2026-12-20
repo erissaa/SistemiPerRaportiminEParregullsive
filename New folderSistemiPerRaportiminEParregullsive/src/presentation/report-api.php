@@ -1,0 +1,124 @@
+<?php
+
+session_start();
+
+header('Content-Type: application/json; charset=utf-8');
+
+require_once __DIR__ . '/controllers/ReportController.php';
+require_once __DIR__ . '/../dataaccess/repositories/ReportRepositoryImpl.php';
+require_once __DIR__ . '/../dataaccess/repositories/KategoriaRepositoryImpl.php';
+
+use Presentation\Controllers\ReportController;
+use Application\Services\ReportService;
+use Application\Services\KategoriaService;
+use Application\Services\PhotoUploadService;
+use DataAccess\Repositories\ReportRepositoryImpl;
+use DataAccess\Repositories\KategoriaRepositoryImpl;
+
+try{
+    $citizenId= (int)($_SESSION['citizenId']?? 0);
+
+    if($citizenId <=0 &&
+    PHP_SAPI ==='cli-server' &&
+    in_array($_SERVER['REMOTE_ADDR']?? '', ['127.0.0.1', '::1'])
+    ){
+        $citizenId= (int) getenv('M1_DEMO_CITIZEN_ID');
+    }
+
+    if ($citizenId <= 0) {
+        http_response_code(401);
+        echo json_encode(['success' => false, 'message' => 'Kyçuni fillimisht.']);
+        exit;
+    }
+     $_SESSION['csrf_token'] ??= bin2hex(random_bytes(32));
+
+     $reportRepository= new ReportPerpositoryImpl();
+     $kategoriaRepository= new KategoriaRepositoryImpl();
+
+     $kategriaService = new KategoriaService($kategoriaRepository);
+     $photoService= new PhotoUploadService();
+
+     $reportService = new ReportService(
+        $reportRepository,
+        $photoService,
+        $kategoriaService
+     );
+
+     $controller= new ReportController(
+        $reportService, 
+        $kategoriaService
+     );
+
+     $method =$_SERVER['REQUEST_METHOD'];
+     $action = $_GET['action'] ?? '';
+
+     if($method==='GET' && $action ==='categories'){
+        $catgories =$controller->listCategories();
+        $result =[];
+
+        foreach($categories as $category){
+            $result[]=[
+                'id'=>$category->getKategoriaId(),
+                'emri'=>$category->getEmri()
+            ];
+        }
+
+        echo json_encode([
+            'success' => true,
+            'categories' => $result,
+            'csrf_token' => $_SESSION['csrf_token']
+        ]);
+        exit;
+     }
+
+     if ($method === 'POST' && $action === 'create') {
+
+        if (!hash_equals(
+            $_SESSION['csrf_token'],
+            (string) ($_POST['csrf_token'] ?? '')
+        )) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'message' => 'Kërkesë e pavlefshme.']);
+            exit;
+        }
+
+        $id = $controller->createReport(
+            trim($_POST['titulli'] ?? ''),
+            trim($_POST['description'] ?? ''),
+            trim($_POST['lokacioni'] ?? ''),
+            $citizenId,
+            (int) ($_POST['kategoriaId'] ?? 0),
+            $_FILES['photo'] ?? []
+        );
+
+        echo json_encode([
+            'success' => true,
+            'message' => 'Raportimi u krijua me sukses!',
+            'raportiId' => $id
+        ]);
+        exit;
+    }
+
+    http_response_code(404);
+    echo json_encode([
+        'success' => false,
+        'message' => 'Veprimi nuk ekziston.'
+    ]);
+
+} catch (InvalidArgumentException $e) {
+    http_response_code(400);
+
+    echo json_encode([
+        'success' => false,
+        'message' => $e->getMessage()
+    ]);
+
+} catch (Throwable $e) {
+    error_log($e->getMessage());
+    http_response_code(500);
+
+    echo json_encode([
+        'success' => false,
+        'message' => 'Ndodhi një gabim në server.'
+    ]);
+}
