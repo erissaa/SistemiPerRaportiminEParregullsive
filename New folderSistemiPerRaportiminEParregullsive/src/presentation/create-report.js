@@ -95,3 +95,127 @@ form.addEventListener("reset", function () {
     clearPin.click();
 
 });
+
+const categoryOptions = document.getElementById("categoryOptions");
+const submitButton = form.querySelector('button[type="submit"]');
+const message = document.getElementById("reportMessage");
+
+let csrfToken = "";
+
+async function loadCategories() {
+
+    try {
+        const response = await fetch(
+            "report-api.php?action=categories"
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message);
+        }
+
+        csrfToken = data.csrf_token;
+
+        categoryOptions.innerHTML = "";
+
+        data.categories.forEach(function (category) {
+
+            const label = document.createElement("label");
+            label.className = "category-option";
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = "kategoriaId";
+            radio.value = category.id;
+            radio.required = true;
+
+            const text = document.createElement("span");
+            text.textContent = category.emri;
+
+            label.appendChild(radio);
+            label.appendChild(text);
+
+            categoryOptions.appendChild(label);
+        });
+
+        submitButton.disabled =
+            !csrfToken || data.categories.length === 0;
+
+    } catch (error) {
+
+        categoryOptions.textContent =
+            "Kategoritë nuk mund të ngarkohen.";
+
+        submitButton.disabled = true;
+
+    }
+}
+
+loadCategories();
+
+form.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    if (!csrfToken || submitButton.disabled) {
+        return;
+    }
+
+    const formData = new FormData(form);
+
+    formData.append("csrf_token", csrfToken);
+
+    if (selectedLocation !== null) {
+
+        const address = formData.get("lokacioni");
+
+        const location = address +
+            " (GPS: " +
+            selectedLocation.lat.toFixed(5) + ", " +
+            selectedLocation.lng.toFixed(5) + ")";
+
+        if (location.length > 255) {
+            message.textContent = "Lokacioni është shumë i gjatë.";
+            return;
+        }
+
+        formData.set("lokacioni", location);
+    }
+
+    submitButton.disabled = true;
+
+    message.textContent = "Duke dërguar raportimin...";
+
+    try {
+
+        const response = await fetch(
+            "report-api.php?action=create",
+            {
+                method: "POST",
+                body: formData
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message);
+        }
+
+        form.reset();
+
+        message.textContent = data.message;
+        message.style.color = "green";
+
+    } catch (error) {
+
+        message.textContent = error.message;
+        message.style.color = "red";
+
+    } finally {
+
+        submitButton.disabled = !csrfToken;
+
+    }
+});
