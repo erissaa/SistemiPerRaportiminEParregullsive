@@ -2,26 +2,20 @@
 
 namespace DataAccess\Repositories;
 
+require_once __DIR__ . '/AbstractRepository.php';
 require_once __DIR__ . '/../../domain/repositories/KategoriaRepository.php';
-require_once __DIR__ . '/../database/DatabaseConnection.php';
+require_once __DIR__ . '/../../domain/entities/Kategoria.php';
 
-use DataAccess\Database\DatabaseConnection;
 use Domain\Entities\Kategoria;
 use Domain\Repositories\KategoriaRepository;
-use PDO;
 
-class KategoriaRepositoryImpl implements KategoriaRepository{
-
-    private PDO $connection;
-
-    public function __construct(){
-        $this->connection = DatabaseConnection::getConnection();
-
-    }
-
-    public function findAll(): array{
-        $stmt =$this->connection->query(
-            "SELECT * FROM kategoria order by emri"
+class KategoriaRepositoryImpl extends AbstractRepository
+    implements KategoriaRepository
+{
+    public function findAll(): array
+    {
+        $stmt = $this->connection->query(
+            "SELECT * FROM kategoria ORDER BY emri"
         );
 
         return array_map(
@@ -30,17 +24,20 @@ class KategoriaRepositoryImpl implements KategoriaRepository{
         );
     }
 
-    public function findById(int $id): ?Kategoria{
-        $stmt =$this->connection->prepare(
+    public function findById(int $id): ?Kategoria
+    {
+        $stmt = $this->connection->prepare(
             "SELECT * FROM kategoria WHERE kategoriaId = ?"
         );
-         $stmt->execute([$id]);
+
+        $stmt->execute([$id]);
 
         $row = $stmt->fetch();
 
         return $row ? $this->mapToCategory($row) : null;
     }
-     private function mapToCategory(array $row): Kategoria
+
+    private function mapToCategory(array $row): Kategoria
     {
         return new Kategoria(
             $row['emri'],

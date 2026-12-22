@@ -2,30 +2,25 @@
 
 namespace DataAccess\Repositories;
 
+require_once __DIR__ . '/AbstractRepository.php';
 require_once __DIR__ . '/../../domain/repositories/ReportRepository.php';
-require_once __DIR__ . '/../database/DatabaseConnection.php';
+require_once __DIR__ . '/../../domain/entities/Raporti.php';
 
-use DataAccess\Database\DatabaseConnection;
 use Domain\Entities\Raporti;
 use Domain\Repositories\ReportRepository;
 use DateTimeImmutable;
-use PDO;
 
-class ReportRepositoryImpl implements ReportRepository{
-    private PDO $connection;
+class ReportRepositoryImpl extends AbstractRepository
+    implements ReportRepository
+{
+    public function save(Raporti $raporti): int
+    {
+        $sql = "INSERT INTO raporti (
+            titulli, description, lokacioni, photo,
+            createdAt, statusi, prioriteti, citizenId, kategoriaId
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-    public function __construct(){
-
-        $this->connection= DatabaseConnection::getConnection();
-    }
-
-    public function save(Raporti $raporti): int{
-        $sql = "INSERT INTO raporti(
-        titulli, description, lokacioni, photo,
-        createdAt, statusi, prioriteti, citizenId,kategoriaId)
-        VALUES (?,?,?,?,?,?,?,?,?)";
-
-        $stmt= $this->connection->prepare($sql);
+        $stmt = $this->connection->prepare($sql);
 
         $stmt->execute([
             $raporti->getTitulli(),
@@ -41,33 +36,38 @@ class ReportRepositoryImpl implements ReportRepository{
 
         return (int) $this->connection->lastInsertId();
     }
-    public function findById(int $id): ?Raporti{
-        $stmt =$this->connection->prepare(
+
+    public function findById(int $id): ?Raporti
+    {
+        $stmt = $this->connection->prepare(
             "SELECT * FROM raporti WHERE raportiId = ?"
         );
 
         $stmt->execute([$id]);
+
         $row = $stmt->fetch();
-        return $row ? $this->mapToReport($row): null;
+
+        return $row ? $this->mapToReport($row) : null;
     }
 
     public function findByCitizen(int $citizenId): array
-{
-    $stmt = $this->connection->prepare(
-        "SELECT * FROM raporti WHERE citizenId = ?"
-    );
+    {
+        $stmt = $this->connection->prepare(
+            "SELECT * FROM raporti WHERE citizenId = ?"
+        );
 
-    $stmt->execute([$citizenId]);
+        $stmt->execute([$citizenId]);
 
-    return array_map(
-        [$this, 'mapToReport'],
-        $stmt->fetchAll()
-    );
-}
+        return array_map(
+            [$this, 'mapToReport'],
+            $stmt->fetchAll()
+        );
+    }
 
-    public function findByCategory(int $kategoriaId): array {
-        $stmt =$this->connection->prepare(
-           "SELECT * FROM raporti WHERE kategoriaId = ?" 
+    public function findByCategory(int $kategoriaId): array
+    {
+        $stmt = $this->connection->prepare(
+            "SELECT * FROM raporti WHERE kategoriaId = ?"
         );
 
         $stmt->execute([$kategoriaId]);
@@ -78,7 +78,7 @@ class ReportRepositoryImpl implements ReportRepository{
         );
     }
 
-     public function findByStatus(string $statusi): array
+    public function findByStatus(string $statusi): array
     {
         $stmt = $this->connection->prepare(
             "SELECT * FROM raporti WHERE statusi = ?"
@@ -95,14 +95,14 @@ class ReportRepositoryImpl implements ReportRepository{
     public function update(Raporti $raporti): bool
     {
         $sql = "UPDATE raporti SET
-                titulli = ?,
-                description = ?,
-                lokacioni = ?,
-                photo = ?,
-                statusi = ?,
-                prioriteti = ?,
-                kategoriaId = ?
-                WHERE raportiId = ?";
+            titulli = ?,
+            description = ?,
+            lokacioni = ?,
+            photo = ?,
+            statusi = ?,
+            prioriteti = ?,
+            kategoriaId = ?
+            WHERE raportiId = ?";
 
         $stmt = $this->connection->prepare($sql);
 
@@ -128,7 +128,6 @@ class ReportRepositoryImpl implements ReportRepository{
 
         return $stmt->rowCount() > 0;
     }
-
 
     private function mapToReport(array $row): Raporti
     {
