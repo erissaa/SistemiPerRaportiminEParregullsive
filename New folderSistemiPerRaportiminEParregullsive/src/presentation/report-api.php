@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -15,52 +16,63 @@ use Application\Services\PhotoUploadService;
 use DataAccess\Repositories\ReportRepositoryImpl;
 use DataAccess\Repositories\KategoriaRepositoryImpl;
 
-try{
-    $citizenId= (int)($_SESSION['citizenId']?? 0);
+try {
 
-    if($citizenId <=0 &&
-    PHP_SAPI ==='cli-server' &&
-    in_array($_SERVER['REMOTE_ADDR']?? '', ['127.0.0.1', '::1'])
-    ){
-        $citizenId= (int) getenv('M1_DEMO_CITIZEN_ID');
+    $citizenId = (int) ($_SESSION['citizenId'] ?? 0);
+
+    if (
+        $citizenId <= 0 &&
+        PHP_SAPI === 'cli-server' &&
+        in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'])
+    ) {
+        $citizenId = (int) getenv('M1_DEMO_CITIZEN_ID');
     }
 
     if ($citizenId <= 0) {
         http_response_code(401);
-        echo json_encode(['success' => false, 'message' => 'Kyçuni fillimisht.']);
+
+        echo json_encode([
+            'success' => false,
+            'message' => 'Kyçuni fillimisht.'
+        ]);
+
         exit;
     }
-     $_SESSION['csrf_token'] ??= bin2hex(random_bytes(32));
 
-     $reportRepository= new ReportPerpositoryImpl();
-     $kategoriaRepository= new KategoriaRepositoryImpl();
+    $_SESSION['csrf_token'] ??= bin2hex(random_bytes(32));
 
-     $kategriaService = new KategoriaService($kategoriaRepository);
-     $photoService= new PhotoUploadService();
+    $reportRepository = new ReportRepositoryImpl();
+    $kategoriaRepository = new KategoriaRepositoryImpl();
 
-     $reportService = new ReportService(
+    $kategoriaService = new KategoriaService($kategoriaRepository);
+    $photoService = new PhotoUploadService();
+
+    $reportService = new ReportService(
         $reportRepository,
         $photoService,
         $kategoriaService
-     );
+    );
 
-     $controller= new ReportController(
-        $reportService, 
+    $controller = new ReportController(
+        $reportService,
         $kategoriaService
-     );
+    );
 
-     $method =$_SERVER['REQUEST_METHOD'];
-     $action = $_GET['action'] ?? '';
+    $method = $_SERVER['REQUEST_METHOD'];
+    $action = $_GET['action'] ?? '';
 
-     if($method==='GET' && $action ==='categories'){
-        $catgories =$controller->listCategories();
-        $result =[];
+    // Ngarkimi i kategorive
 
-        foreach($categories as $category){
-            $result[]=[
-                'id'=>$category->getKategoriaId(),
-                'emri'=>$category->getEmri()
-                'hasPhoto' => $raporti->getPhoto() !== null,
+    if ($method === 'GET' && $action === 'categories') {
+
+        $categories = $controller->listCategories();
+        $result = [];
+
+        foreach ($categories as $category) {
+
+            $result[] = [
+                'id' => $category->getKategoriaId(),
+                'emri' => $category->getEmri()
             ];
         }
 
@@ -69,17 +81,25 @@ try{
             'categories' => $result,
             'csrf_token' => $_SESSION['csrf_token']
         ]);
-        exit;
-     }
 
-     if ($method === 'POST' && $action === 'create') {
+        exit;
+    }
+
+    // Krijimi i raportimit
+
+    if ($method === 'POST' && $action === 'create') {
 
         if (!hash_equals(
             $_SESSION['csrf_token'],
             (string) ($_POST['csrf_token'] ?? '')
         )) {
             http_response_code(403);
-            echo json_encode(['success' => false, 'message' => 'Kërkesë e pavlefshme.']);
+
+            echo json_encode([
+                'success' => false,
+                'message' => 'Kërkesë e pavlefshme.'
+            ]);
+
             exit;
         }
 
@@ -97,153 +117,171 @@ try{
             'message' => 'Raportimi u krijua me sukses!',
             'raportiId' => $id
         ]);
+
         exit;
     }
+
+    // Listimi dhe filtrimi i raportimeve
+
     if ($method === 'GET' && $action === 'list') {
 
-    $kategoriaId = !empty($_GET['kategoriaId'])
-        ? (int) $_GET['kategoriaId']
-        : null;
+        $kategoriaId = !empty($_GET['kategoriaId'])
+            ? (int) $_GET['kategoriaId']
+            : null;
 
-    $statusi = !empty($_GET['statusi'])
-        ? $_GET['statusi']
-        : null;
+        $statusi = !empty($_GET['statusi'])
+            ? $_GET['statusi']
+            : null;
 
-    $raportet = $controller->filterReports(
-        $citizenId,
-        $kategoriaId,
-        $statusi
-    );
+        $raportet = $controller->filterReports(
+            $citizenId,
+            $kategoriaId,
+            $statusi
+        );
 
-    $result = [];
+        $result = [];
 
-    foreach ($raportet as $raporti) {
+        foreach ($raportet as $raporti) {
 
-        $result[] = [
-            'id' => $raporti->getRaportiId(),
-            'titulli' => $raporti->getTitulli(),
-            'description' => $raporti->getDescription(),
-            'lokacioni' => $raporti->getLokacioni(),
-            'kategoriaId' => $raporti->getKategoriaId(),
-            'statusi' => $raporti->getStatusi(),
-            'createdAt' => $raporti->getCreatedAt()->format('d.m.Y')
-        ];
-    }
-
-    echo json_encode([
-        'success' => true,
-        'reports' => $result,
-        'csrf_token' => $_SESSION['csrf_token']
-    ]);
-
-    exit;
-}
-if (
-    $method === 'POST' &&
-    in_array($action, ['edit', 'delete'], true)
-) {
-
-    if (!hash_equals(
-        $_SESSION['csrf_token'],
-        (string) ($_POST['csrf_token'] ?? '')
-    )) {
-        http_response_code(403);
+            $result[] = [
+                'id' => $raporti->getRaportiId(),
+                'titulli' => $raporti->getTitulli(),
+                'description' => $raporti->getDescription(),
+                'lokacioni' => $raporti->getLokacioni(),
+                'kategoriaId' => $raporti->getKategoriaId(),
+                'statusi' => $raporti->getStatusi(),
+                'createdAt' => $raporti->getCreatedAt()->format('d.m.Y'),
+                'hasPhoto' => $raporti->getPhoto() !== null
+            ];
+        }
 
         echo json_encode([
-            'success' => false,
-            'message' => 'Kërkesë e pavlefshme.'
+            'success' => true,
+            'reports' => $result,
+            'csrf_token' => $_SESSION['csrf_token']
         ]);
 
         exit;
     }
 
-    $id = (int) ($_POST['id'] ?? 0);
+    // Modifikimi dhe fshirja e raportimeve
 
-    if ($id <= 0) {
-        throw new InvalidArgumentException(
-            'ID e raportimit është e pavlefshme.'
-        );
-    }
+    if (
+        $method === 'POST' &&
+        in_array($action, ['edit', 'delete'], true)
+    ) {
 
-    if ($action === 'edit') {
+        if (!hash_equals(
+            $_SESSION['csrf_token'],
+            (string) ($_POST['csrf_token'] ?? '')
+        )) {
+            http_response_code(403);
 
-        $success = $controller->editReport(
-            $id,
-            $citizenId,
-            trim($_POST['titulli'] ?? ''),
-            trim($_POST['description'] ?? ''),
-            trim($_POST['lokacioni'] ?? ''),
-            (int) ($_POST['kategoriaId'] ?? 0)
-        );
+            echo json_encode([
+                'success' => false,
+                'message' => 'Kërkesë e pavlefshme.'
+            ]);
 
-        $message = "Raportimi u modifikua me sukses.";
+            exit;
+        }
 
-    } else {
+        $id = (int) ($_POST['id'] ?? 0);
 
-        $success = $controller->deleteReport(
-            $id,
-            $citizenId
-        );
+        if ($id <= 0) {
+            throw new InvalidArgumentException(
+                'ID e raportimit është e pavlefshme.'
+            );
+        }
 
-        $message = "Raportimi u fshi me sukses.";
-    }
+        if ($action === 'edit') {
 
-    if (!$success) {
-        http_response_code(409);
-        $message = "Veprimi nuk u përfundua.";
-    }
+            $success = $controller->editReport(
+                $id,
+                $citizenId,
+                trim($_POST['titulli'] ?? ''),
+                trim($_POST['description'] ?? ''),
+                trim($_POST['lokacioni'] ?? ''),
+                (int) ($_POST['kategoriaId'] ?? 0)
+            );
 
-    echo json_encode([
-        'success' => $success,
-        'message' => $message
-    ]);
+            $message = 'Raportimi u modifikua me sukses.';
 
-    exit;
-}
-if ($method === 'GET' && $action === 'photo') {
+        } else {
 
-    $id = (int) ($_GET['id'] ?? 0);
+            $success = $controller->deleteReport(
+                $id,
+                $citizenId
+            );
 
-    if ($id <= 0) {
-        http_response_code(400);
+            $message = 'Raportimi u fshi me sukses.';
+        }
+
+        if (!$success) {
+            http_response_code(409);
+            $message = 'Veprimi nuk u përfundua.';
+        }
+
+        echo json_encode([
+            'success' => $success,
+            'message' => $message
+        ]);
+
         exit;
     }
 
-    $raporti = $controller->viewReport($id, $citizenId);
+    // Shfaqja e fotografisë së raportimit
 
-    $fileName = $raporti->getPhoto();
+    if ($method === 'GET' && $action === 'photo') {
 
-    $path = $fileName !== null
-        ? $photoService->getPath($fileName)
-        : null;
+        $id = (int) ($_GET['id'] ?? 0);
 
-    if ($path === null) {
-        http_response_code(404);
+        if ($id <= 0) {
+            http_response_code(400);
+            exit;
+        }
+
+        $raporti = $controller->viewReport($id, $citizenId);
+
+        $fileName = $raporti->getPhoto();
+
+        $path = $fileName !== null
+            ? $photoService->getPath($fileName)
+            : null;
+
+        if ($path === null) {
+            http_response_code(404);
+            exit;
+        }
+
+        $mimeType = (new finfo(FILEINFO_MIME_TYPE))->file($path);
+
+        if (!in_array(
+            $mimeType,
+            ['image/jpeg', 'image/png', 'image/webp'],
+            true
+        )) {
+            http_response_code(404);
+            exit;
+        }
+
+        header('Content-Type: ' . $mimeType);
+        header('Cache-Control: private, no-store');
+        header('X-Content-Type-Options: nosniff');
+
+        readfile($path);
+
         exit;
     }
 
-    $mimeType = (new finfo(FILEINFO_MIME_TYPE))->file($path);
-
-    if (!in_array($mimeType, ['image/jpeg', 'image/png', 'image/webp'], true)) {
-        http_response_code(404);
-        exit;
-    }
-
-    header('Content-Type: ' . $mimeType);
-    header('Cache-Control: private, no-store');
-    header('X-Content-Type-Options: nosniff');
-
-    readfile($path);
-
-    exit;
-}
     http_response_code(404);
+
     echo json_encode([
         'success' => false,
         'message' => 'Veprimi nuk ekziston.'
     ]);
 
 } catch (InvalidArgumentException $e) {
+
     http_response_code(400);
 
     echo json_encode([
@@ -252,7 +290,9 @@ if ($method === 'GET' && $action === 'photo') {
     ]);
 
 } catch (Throwable $e) {
+
     error_log($e->getMessage());
+
     http_response_code(500);
 
     echo json_encode([
