@@ -50,8 +50,10 @@ class PhotoUploadService
         $finfo = new \finfo(FILEINFO_MIME_TYPE);
         $mimeType = $finfo->file($tmp);
 
-        if (!isset($allowedTypes[$mimeType]) ||
-            @getimagesize($tmp) === false) {
+        if (
+            !isset($allowedTypes[$mimeType]) ||
+            @getimagesize($tmp) === false
+        ) {
             throw new InvalidArgumentException(
                 "Formati i fotografise nuk lejohet."
             );
@@ -79,15 +81,22 @@ class PhotoUploadService
         return $fileName;
     }
 
-    public function remove(string $fileName): void
+    public function getPath(string $fileName): ?string
     {
         if (!preg_match('/^[a-f0-9]{32}\.(jpg|png|webp)$/D', $fileName)) {
-            return;
+            return null;
         }
 
         $path = $this->uploadDirectory . '/' . $fileName;
 
-        if (is_file($path)) {
+        return is_file($path) ? $path : null;
+    }
+
+    public function remove(string $fileName): void
+    {
+        $path = $this->getPath($fileName);
+
+        if ($path !== null) {
             unlink($path);
         }
     }

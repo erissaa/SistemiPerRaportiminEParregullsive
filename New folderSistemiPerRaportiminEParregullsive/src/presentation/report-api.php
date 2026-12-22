@@ -1,5 +1,6 @@
-
 <?php
+
+ob_start();
 
 session_start();
 
@@ -268,6 +269,8 @@ try {
         header('Cache-Control: private, no-store');
         header('X-Content-Type-Options: nosniff');
 
+        ob_clean();
+
         readfile($path);
 
         exit;
@@ -286,7 +289,7 @@ try {
 
     echo json_encode([
         'success' => false,
-        'message' => $e->getMessage()
+        'message' => 'Ndodhi një gabim në server.'
     ]);
 
 } catch (Throwable $e) {
@@ -297,6 +300,6 @@ try {
 
     echo json_encode([
         'success' => false,
-        'message' => 'Ndodhi një gabim në server.'
+        'message' => $e->getMessage()
     ]);
 }
