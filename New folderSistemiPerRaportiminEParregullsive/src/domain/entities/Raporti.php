@@ -3,6 +3,7 @@
 namespace Domain\Entities;
 
 require_once __DIR__ . '/ReportStatus.php';
+require_once __DIR__ . '/ReportLocation.php';
 
 use DateTimeImmutable;
 
@@ -11,7 +12,7 @@ class Raporti
     private ?int $raportiId = null;
     private string $titulli;
     private string $description;
-    private string $lokacioni;
+    private ReportLocation $lokacioni;
     private ?string $photo;
     private DateTimeImmutable $createdAt;
     private string $statusi;
@@ -34,7 +35,7 @@ class Raporti
         $this->raportiId = $raportiId;
         $this->titulli = $titulli;
         $this->description = $description;
-        $this->lokacioni = $lokacioni;
+        $this->lokacioni = new ReportLocation($lokacioni);
         $this->citizenId = $citizenId;
         $this->kategoriaId = $kategoriaId;
         $this->photo = $photo;
@@ -59,6 +60,11 @@ class Raporti
     }
 
     public function getLokacioni(): string
+    {
+        return $this->lokacioni->getValue();
+    }
+
+    public function getReportLocation(): ReportLocation
     {
         return $this->lokacioni;
     }
@@ -101,7 +107,7 @@ class Raporti
     ): void {
         $this->titulli = $titulli;
         $this->description = $description;
-        $this->lokacioni = $lokacioni;
+        $this->lokacioni = new ReportLocation($lokacioni);
         $this->kategoriaId = $kategoriaId;
     }
 
