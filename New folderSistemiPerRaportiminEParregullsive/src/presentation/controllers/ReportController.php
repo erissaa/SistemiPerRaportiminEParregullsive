@@ -2,8 +2,8 @@
 
 namespace Presentation\Controllers;
 
-require_once __DIR__ . '/../../application/application/ReportService.php';
-require_once __DIR__ . '/../../application/application/KategoriaService.php';
+require_once __DIR__ . '/../../application/services/ReportService.php';
+require_once __DIR__ . '/../../application/services/KategoriaService.php';
 
 use Application\Services\ReportService;
 use Application\Services\KategoriaService;

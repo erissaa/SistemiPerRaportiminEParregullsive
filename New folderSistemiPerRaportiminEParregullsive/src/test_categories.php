@@ -1,7 +1,7 @@
 <?php
 
 require_once __DIR__ . '/dataaccess/repositories/KategoriaRepositoryImpl.php';
-require_once __DIR__ . '/application/application/KategoriaService.php';
+require_once __DIR__ . '/application/services/KategoriaService.php';
 
 use DataAccess\Repositories\KategoriaRepositoryImpl;
 use Application\Services\KategoriaService;

@@ -23,6 +23,22 @@ CREATE TABLE employee (
         REFERENCES users(userId)
 );
 
+CREATE TABLE citizen (
+    citizenId INT PRIMARY KEY,
+    registrationDate DATETIME NOT NULL,
+    address VARCHAR(255) NOT NULL,
+    FOREIGN KEY (citizenId)
+        REFERENCES users(userId)
+);
+
+CREATE TABLE `admin` (
+    adminId INT PRIMARY KEY,
+    position VARCHAR(100) NOT NULL,
+    employmentDate DATETIME NOT NULL,
+    FOREIGN KEY (adminId)
+        REFERENCES users(userId)
+);
+
 CREATE TABLE departamenti (
     departamentiId INT AUTO_INCREMENT PRIMARY KEY,
     depemri VARCHAR(150) NOT NULL,
