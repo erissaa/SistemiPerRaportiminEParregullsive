@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="sq">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ballina | Qyteti Im</title>
+
+    <link rel="stylesheet" href="reports.css">
+
+    <style>
+        .home-content {
+            padding: 30px 34px;
+            max-width: 1300px;
+        }
+
+        .welcome-section {
+            background-color: #192c3a;
+            color: white;
+            padding: 45px 35px;
+            border-radius: 5px;
+        }
+
+        .welcome-section h1 {
+            color: white;
+            font-size: 38px;
+            max-width: 650px;
+        }
+
+        .welcome-section p {
+            color: #c5d5dc;
+            max-width: 600px;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .home-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin-top: 25px;
+        }
+
+        .home-card {
+            background-color: white;
+            border: 1px solid #d9dedc;
+            border-radius: 5px;
+            padding: 30px;
+        }
+
+        .home-card h2 {
+            color: #192c3a;
+            font-size: 22px;
+        }
+
+        .home-card p {
+            color: #66737a;
+            line-height: 1.7;
+            min-height: 55px;
+            font-size: 14px;
+        }
+
+        .home-link {
+            display: inline-block;
+            padding: 13px 22px;
+            text-decoration: none;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+
+        .process-section {
+            margin-top: 30px;
+            background-color: white;
+            border: 1px solid #d9dedc;
+            padding: 28px;
+            border-radius: 5px;
+        }
+
+        .process-section h2 {
+            margin-top: 0;
+            font-size: 21px;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .process-step {
+            border-top: 3px solid #80b1a7;
+            padding-top: 15px;
+        }
+
+        .process-step h3 {
+            font-size: 16px;
+        }
+
+        .process-step p {
+            color: #66737a;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .home-footer {
+            text-align: center;
+            color: #66737a;
+            padding: 20px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .home-grid,
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .home-content {
+                padding: 15px;
+            }
+
+            .welcome-section {
+                padding: 25px;
+            }
+
+            .welcome-section h1 {
+                font-size: 30px;
+            }
+
+            .home-card p {
+                min-height: auto;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">QI</div>
+
+            <div>
+                <h2>Qyteti im</h2>
+                <p>Portali i qytetarëve</p>
+            </div>
+        </div>
+
+        <nav aria-label="Navigimi kryesor">
+
+            <a href="index.html" class="active" aria-current="page">
+                Ballina
+            </a>
+
+            <a href="create-report.html">
+                + Raporto një problem
+            </a>
+
+            <a href="my-reports.html">
+                Raportimet e mia
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <main class="workspace">
+
+        <header class="topbar">
+            <span>Portali i qytetarëve / Ballina</span>
+            <span>Prishtinë</span>
+        </header>
+
+        <div class="home-content">
+
+            <section class="welcome-section">
+
+                <h1>
+                    Së bashku për një qytet më të mirë.
+                </h1>
+
+                <p>
+                    Raportoni parregullsitë në hapësirat publike
+                    dhe përcillni progresin e raportimeve tuaja.
+                    Kontributi juaj ndihmon në përmirësimin
+                    e qytetit.
+                </p>
+
+                <a href="create-report.html"
+                   class="home-link primary-button">
+                    + Raporto një problem
+                </a>
+
+            </section>
+
+            <div class="home-grid">
+
+                <section class="home-card">
+
+                    <h2>Raporto një problem</h2>
+
+                    <p>
+                        Zgjidh kategorinë, përshkruaj problemin,
+                        cakto lokacionin dhe bashkëngjit
+                        një fotografi.
+                    </p>
+
+                    <a href="create-report.html"
+                       class="home-link primary-button">
+                        Krijo raportim
+                    </a>
+
+                </section>
+
+                <section class="home-card">
+
+                    <h2>Raportimet e mia</h2>
+
+                    <p>
+                        Shiko historikun, kontrollo statusin
+                        dhe menaxho raportimet e tua.
+                    </p>
+
+                    <a href="my-reports.html"
+                       class="home-link secondary-button">
+                        Shiko raportimet
+                    </a>
+
+                </section>
+
+            </div>
+
+            <section class="process-section">
+
+                <h2>Si funksionon?</h2>
+
+                <div class="process-grid">
+
+                    <div class="process-step">
+
+                        <h3>Raporto problemin</h3>
+
+                        <p>
+                            Plotëso formularin me të dhënat
+                            dhe fotografinë e problemit.
+                        </p>
+
+                    </div>
+
+                    <div class="process-step">
+
+                        <h3>Shqyrtimi i raportimit</h3>
+
+                        <p>
+                            Raportimi shqyrtohet nga
+                            personat përgjegjës.
+                        </p>
+
+                    </div>
+
+                    <div class="process-step">
+
+                        <h3>Përcill statusin</h3>
+
+                        <p>
+                            Kontrollo përditësimet përmes
+                            faqes së raportimeve të tua.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="home-footer">
+                Qyteti Im &copy; 2026
+            </footer>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
