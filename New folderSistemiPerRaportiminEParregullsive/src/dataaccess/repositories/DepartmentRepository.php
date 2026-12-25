@@ -3,21 +3,14 @@ declare(strict_types=1);
 
 class DepartmentRepository
 {
-    private PDO $db;
-
-    public function __construct(PDO $db)
-    {
-        $this->db = $db;
-    }
+    public function __construct(private PDO $db) {}
 
     public function getAll(): array
     {
-        $sql = "SELECT department_id, name, description
-                FROM departments
-                ORDER BY name";
+        $sql = "SELECT departamentiId, depemri, description
+                FROM departamenti
+                ORDER BY depemri";
 
-        return $this->db
-            ->query($sql)
-            ->fetchAll(PDO::FETCH_ASSOC);
+        return $this->db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     }
 }
