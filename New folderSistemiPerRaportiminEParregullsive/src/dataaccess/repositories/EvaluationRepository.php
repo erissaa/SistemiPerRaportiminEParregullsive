@@ -3,33 +3,30 @@ declare(strict_types=1);
 
 class EvaluationRepository
 {
-    private PDO $db;
-
-    public function __construct(PDO $db)
-    {
-        $this->db = $db;
-    }
+    public function __construct(private PDO $db) {}
 
     public function save(
         int $reportId,
+        int $adminId,
         string $decision,
         string $priority,
         ?string $reason
     ): int {
-        $sql = "INSERT INTO evaluations
-                (report_id, decision, priority, reason, evaluated_at)
+        $sql = "INSERT INTO evaluation
+                (raportiId, adminId, decision, prioriteti, reason)
                 VALUES
-                (:report_id, :decision, :priority, :reason, NOW())";
+                (:reportId, :adminId, :decision, :priority, :reason)";
 
         $stmt = $this->db->prepare($sql);
 
         $stmt->execute([
-            'report_id' => $reportId,
+            'reportId' => $reportId,
+            'adminId' => $adminId,
             'decision' => $decision,
             'priority' => $priority,
             'reason' => $reason
         ]);
 
-        return (int)$this->db->lastInsertId();
+        return (int) $this->db->lastInsertId();
     }
 }
