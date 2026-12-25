@@ -106,3 +106,40 @@ CREATE TABLE reopening_requests (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     reviewed_at TIMESTAMP NULL
 );
+
+USE raportimi_m1;
+
+CREATE TABLE IF NOT EXISTS evaluation (
+    evaluationId INT AUTO_INCREMENT PRIMARY KEY,
+    raportiId INT NOT NULL,
+    adminId INT NOT NULL,
+    decision ENUM('Approved', 'Rejected') NOT NULL,
+    prioriteti ENUM('Low', 'Normal', 'High', 'Critical')
+        NOT NULL DEFAULT 'Normal',
+    reason TEXT,
+    evaluatedAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (raportiId)
+        REFERENCES raporti(raportiId),
+
+    FOREIGN KEY (adminId)
+        REFERENCES `admin`(adminId)
+);
+
+CREATE TABLE IF NOT EXISTS assignment (
+    assignmentId INT AUTO_INCREMENT PRIMARY KEY,
+    raportiId INT NOT NULL,
+    departamentiId INT NOT NULL,
+    employeeId INT NOT NULL,
+    assignedAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+    status VARCHAR(30) NOT NULL DEFAULT 'Assigned',
+
+    FOREIGN KEY (raportiId)
+        REFERENCES raporti(raportiId),
+
+    FOREIGN KEY (departamentiId)
+        REFERENCES departamenti(departamentiId),
+
+    FOREIGN KEY (employeeId)
+        REFERENCES employee(employeeId)
+);
