@@ -2,30 +2,26 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../domain/entities/Priority.php';
-require_once __DIR__ . '/../../domain/entities/Assignment.php';
-require_once __DIR__ . '/../../domain/entities/ReportEvaluation.php';
-
-require_once __DIR__ . '/../../dataaccess/repositories/AssignmentRepository.php';
 require_once __DIR__ . '/../../dataaccess/repositories/EvaluationRepository.php';
+require_once __DIR__ . '/../../dataaccess/repositories/AssignmentRepository.php';
 require_once __DIR__ . '/../../dataaccess/repositories/EmployeeRepository.php';
 
 class AssignmentService
 {
     public function __construct(
         private PDO $db,
-        private AssignmentRepository $assignmentRepository,
         private EvaluationRepository $evaluationRepository,
+        private AssignmentRepository $assignmentRepository,
         private EmployeeRepository $employeeRepository
     ) {}
 
-    // Merr raportimet që presin vlerësim.
     public function getPendingReports(): array
     {
         $stmt = $this->db->prepare(
             "SELECT *
-             FROM reports
-             WHERE status = 'Pending'
-             ORDER BY report_id DESC"
+             FROM raporti
+             WHERE statusi = 'Pending'
+             ORDER BY createdAt DESC"
         );
 
         $stmt->execute();
@@ -33,48 +29,60 @@ class AssignmentService
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // Aprovo ose refuzo raportimin.
     public function evaluateReport(
         int $reportId,
+        int $adminId,
         string $decision,
         Priority $priority,
         ?string $reason = null
     ): void {
-        $evaluation = new ReportEvaluation(
-            $reportId,
-            $decision,
-            $priority,
-            $reason
-        );
+        if (!in_array($decision, ['Approved', 'Rejected'], true)) {
+            throw new InvalidArgumentException("Vendim jo valid.");
+        }
+
+        if ($decision === 'Rejected' && trim((string)$reason) === '') {
+            throw new InvalidArgumentException(
+                "Duhet të jepet arsyeja e refuzimit."
+            );
+        }
 
         $this->db->beginTransaction();
 
         try {
             $check = $this->db->prepare(
-                "SELECT report_id FROM reports
-                 WHERE report_id = :id"
+                "SELECT raportiId
+                 FROM raporti
+                 WHERE raportiId = :id
+                 AND statusi = 'Pending'
+                 FOR UPDATE"
             );
+
             $check->execute(['id' => $reportId]);
 
             if (!$check->fetch()) {
-                throw new RuntimeException("Raportimi nuk ekziston.");
+                throw new RuntimeException(
+                    "Raportimi nuk ekziston ose nuk është në pritje."
+                );
             }
 
             $this->evaluationRepository->save(
-                $evaluation->reportId,
-                $evaluation->decision,
-                $evaluation->priority->value,
-                $evaluation->reason
+                $reportId,
+                $adminId,
+                $decision,
+                $priority->value,
+                $reason
             );
 
-            $stmt = $this->db->prepare(
-                "UPDATE reports
-                 SET status = :status
-                 WHERE report_id = :id"
+            $update = $this->db->prepare(
+                "UPDATE raporti
+                 SET statusi = :status,
+                     prioriteti = :priority
+                 WHERE raportiId = :id"
             );
 
-            $stmt->execute([
+            $update->execute([
                 'status' => $decision,
+                'priority' => $priority->value,
                 'id' => $reportId
             ]);
 
@@ -89,20 +97,17 @@ class AssignmentService
         }
     }
 
-    // Cakto raportimin te departamenti dhe punonjësi.
+
     public function assignReport(
         int $reportId,
         int $departmentId,
         int $employeeId
     ): int {
-        $employee = $this->employeeRepository->findInDepartment(
-            $employeeId,
-            $departmentId
-        );
+        $employee = $this->employeeRepository->findById($employeeId);
 
-        if ($employee === null) {
-            throw new InvalidArgumentException(
-                "Punonjësi nuk i përket këtij departamenti."
+        if (!$employee || !$employee['availability']) {
+            throw new RuntimeException(
+                "Punonjësi nuk ekziston ose nuk është i disponueshëm."
             );
         }
 
@@ -110,19 +115,16 @@ class AssignmentService
 
         try {
             $check = $this->db->prepare(
-                "SELECT report_id, status
-                 FROM reports
-                 WHERE report_id = :id"
+                "SELECT raportiId
+                 FROM raporti
+                 WHERE raportiId = :id
+                 AND statusi = 'Approved'
+                 FOR UPDATE"
             );
+
             $check->execute(['id' => $reportId]);
 
-            $report = $check->fetch(PDO::FETCH_ASSOC);
-
-            if (!$report) {
-                throw new RuntimeException("Raportimi nuk ekziston.");
-            }
-
-            if ($report['status'] !== 'Approved') {
+            if (!$check->fetch()) {
                 throw new RuntimeException(
                     "Vetëm raportimet e aprovuara mund të caktohen."
                 );
@@ -134,13 +136,13 @@ class AssignmentService
                 $employeeId
             );
 
-            $stmt = $this->db->prepare(
-                "UPDATE reports
-                 SET status = 'Assigned'
-                 WHERE report_id = :id"
+            $update = $this->db->prepare(
+                "UPDATE raporti
+                 SET statusi = 'Assigned'
+                 WHERE raportiId = :id"
             );
 
-            $stmt->execute(['id' => $reportId]);
+            $update->execute(['id' => $reportId]);
 
             $this->db->commit();
 
@@ -155,8 +157,7 @@ class AssignmentService
         }
     }
 
-    // Shfaq historikun e caktimeve të raportimit.
-    public function getAssignmentDetails(int $reportId): array
+    public function getAssignmentHistory(int $reportId): array
     {
         return $this->assignmentRepository->findByReport($reportId);
     }
