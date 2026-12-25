@@ -2,7 +2,6 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../domain/entities/Priority.php';
-require_once __DIR__ . '/../../application/services/AssignmentService.php';
 
 class AssignmentController
 {
@@ -15,16 +14,16 @@ class AssignmentController
         return $this->service->getPendingReports();
     }
 
-    public function evaluateFromPost(): void
+    public function evaluateFromPost(int $adminId): void
     {
         $reportId = filter_input(
             INPUT_POST,
-            'report_id',
+            'raportiId',
             FILTER_VALIDATE_INT
         );
 
         $decision = $_POST['decision'] ?? '';
-        $priorityValue = $_POST['priority'] ?? '';
+        $priorityValue = $_POST['prioriteti'] ?? '';
         $reason = trim($_POST['reason'] ?? '');
 
         if (!$reportId) {
@@ -35,7 +34,7 @@ class AssignmentController
 
         $priority = Priority::tryFrom($priorityValue);
 
-        if ($priority === null) {
+        if (!$priority) {
             throw new InvalidArgumentException(
                 "Prioriteti nuk është valid."
             );
@@ -43,6 +42,7 @@ class AssignmentController
 
         $this->service->evaluateReport(
             $reportId,
+            $adminId,
             $decision,
             $priority,
             $reason !== '' ? $reason : null
@@ -53,19 +53,19 @@ class AssignmentController
     {
         $reportId = filter_input(
             INPUT_POST,
-            'report_id',
+            'raportiId',
             FILTER_VALIDATE_INT
         );
 
         $departmentId = filter_input(
             INPUT_POST,
-            'department_id',
+            'departamentiId',
             FILTER_VALIDATE_INT
         );
 
         $employeeId = filter_input(
             INPUT_POST,
-            'employee_id',
+            'employeeId',
             FILTER_VALIDATE_INT
         );
 
