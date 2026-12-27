@@ -1,0 +1,599 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="zqT7GKTcXmgRUIPt4gHD">
+    <mxGraphModel dx="1792" dy="1007" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="WYeXIcixpagNqreWO53R-143" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="" vertex="1">
+          <mxGeometry height="700" width="1210" x="65" y="1590" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-107" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="" vertex="1">
+          <mxGeometry height="400" width="1155" x="65" y="1190" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-80" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="" vertex="1">
+          <mxGeometry height="640" width="1155" x="65" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-33" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="" vertex="1">
+          <mxGeometry height="405" width="425" x="65" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-13" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="WYeXIcixpagNqreWO53R-3" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="400" y="2320" as="sourcePoint" />
+            <mxPoint x="400" y="130" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-12" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="WYeXIcixpagNqreWO53R-2" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="240" y="2320" as="sourcePoint" />
+            <mxPoint x="370" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-11" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="WYeXIcixpagNqreWO53R-9" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points" />
+            <mxPoint x="80" y="2320" as="sourcePoint" />
+            <mxPoint x="110" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;labelPerimeter=1;" value="Actor" vertex="1">
+          <mxGeometry height="60" width="30" x="80" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="M1-Raportimet" vertex="1">
+          <mxGeometry height="40" width="100" x="190" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Database" vertex="1">
+          <mxGeometry height="40" width="100" x="350" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="M2-Vleresimi dhe shperndarja" vertex="1">
+          <mxGeometry height="40" width="100" x="560" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-5" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;labelPerimeter=1;" value="Actor" vertex="1">
+          <mxGeometry height="60" width="30" x="730" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="M3-Intervenimet" vertex="1">
+          <mxGeometry height="40" width="100" x="820" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-7" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;labelPerimeter=1;" value="Actor" vertex="1">
+          <mxGeometry height="60" width="30" x="1020" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="M4-Komunikimi dhe vleresimi" vertex="1">
+          <mxGeometry height="40" width="100" x="1140" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-9" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Qytetari" vertex="1">
+          <mxGeometry height="30" width="60" x="65" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="1.Krijimi i raportimit-M1" vertex="1">
+          <mxGeometry height="40" width="410" x="80" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-14" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="80" y="280" as="sourcePoint" />
+            <mxPoint x="240" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-15" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Ploteson formularin e raportimit" vertex="1">
+          <mxGeometry height="20" width="155" x="90" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-16" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="80" y="320" as="sourcePoint" />
+            <mxPoint x="237.5" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-17" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Dergon titullin, pershkrimin, lokacionin dhe foton" vertex="1">
+          <mxGeometry height="20" width="155" x="90" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-19" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.4771" as="geometry">
+            <Array as="points">
+              <mxPoint x="260" y="350" />
+              <mxPoint x="270" y="360" />
+              <mxPoint x="260" y="380" />
+            </Array>
+            <mxPoint x="240" y="350" as="sourcePoint" />
+            <mxPoint x="240" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-21" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Valido te dhenat" vertex="1">
+          <mxGeometry height="30" width="100" x="200" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-22" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="240" y="400" as="sourcePoint" />
+            <mxPoint x="400" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-23" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Kontrollon dhe ruan raportimin" vertex="1">
+          <mxGeometry height="30" width="100" x="260" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-24" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;dashed=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="240" y="460" as="sourcePoint" />
+            <mxPoint x="80" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-25" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Konfirmimi i raportimit" vertex="1">
+          <mxGeometry height="20" width="100" x="117.5" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-26" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Shfaq mesazhin e gabimit" vertex="1">
+          <mxGeometry height="20" width="100" x="117.5" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-27" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;dashed=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="240" y="530" as="sourcePoint" />
+            <mxPoint x="80" y="530" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-28" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;[Te dhenat jane jo valide]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="122.5" x="167.5" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-30" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;dashed=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="400" y="450" as="sourcePoint" />
+            <mxPoint x="235" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-31" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Konfirmon ruajtjen" vertex="1">
+          <mxGeometry height="30" width="100" x="270" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-32" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;[Te dhenat jane valide]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="122.5" x="177.5" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-34" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.38;entryY=1.061;entryDx=0;entryDy=0;" target="WYeXIcixpagNqreWO53R-4" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="600" y="2320" as="sourcePoint" />
+            <mxPoint x="600" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-35" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Administratori" vertex="1">
+          <mxGeometry height="30" width="60" x="715" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-37" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" target="WYeXIcixpagNqreWO53R-35" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="760" y="2320" as="sourcePoint" />
+            <mxPoint x="760" y="190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-38" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="2.Vleresimi dhe shpendarja-M2" vertex="1">
+          <mxGeometry height="40" width="195" x="580" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-40" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="600" y="640" as="sourcePoint" />
+            <mxPoint x="400" y="640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-41" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Merr raportimet e reja" vertex="1">
+          <mxGeometry height="20" width="140" x="430" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-42" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;dashed=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="400" y="680" as="sourcePoint" />
+            <mxPoint x="600" y="680" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-43" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Kthen listen e raportimeve" vertex="1">
+          <mxGeometry height="20" width="165" x="425" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-44" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;dashed=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="600" y="690" as="sourcePoint" />
+            <mxPoint x="760" y="690" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-45" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Shfaq raportimet ne pritje" vertex="1">
+          <mxGeometry height="20" width="140" x="600" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-47" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="760" y="730" as="sourcePoint" />
+            <mxPoint x="600" y="730" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-48" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Hap dhe shqyrton raportimin" vertex="1">
+          <mxGeometry height="20" width="140" x="600" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-50" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="600" y="760" as="sourcePoint" />
+            <mxPoint x="400" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-51" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Merr detajet e raportimit" vertex="1">
+          <mxGeometry height="20" width="165" x="415" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-52" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;dashed=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="400" y="800" as="sourcePoint" />
+            <mxPoint x="600" y="800" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-53" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Kthen detajet" vertex="1">
+          <mxGeometry height="20" width="165" x="425" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-54" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;[Raportimi refuzohet]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="122.5" x="530" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-56" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="760" y="870" as="sourcePoint" />
+            <mxPoint x="595" y="870" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-57" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Refuzon raportimin" vertex="1">
+          <mxGeometry height="20" width="140" x="600" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-58" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="600" y="910" as="sourcePoint" />
+            <mxPoint x="400" y="910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-59" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Perditeson statusin REJECTED&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="235" x="370" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-60" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.592;entryY=1.031;entryDx=0;entryDy=0;" target="WYeXIcixpagNqreWO53R-6" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="878.66" y="2320" as="sourcePoint" />
+            <mxPoint x="890" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-61" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1040" y="2320" as="sourcePoint" />
+            <mxPoint x="1037" y="179.6" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-62" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Ekipi pergjegjes" vertex="1">
+          <mxGeometry height="30" width="100" x="985" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-64" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.611;entryY=0.96;entryDx=0;entryDy=0;" target="WYeXIcixpagNqreWO53R-8" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1202.07" y="2320" as="sourcePoint" />
+            <mxPoint x="1204" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-65" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="600" y="940" as="sourcePoint" />
+            <mxPoint x="1200" y="940" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-66" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Dergo kerkese per njoftim" vertex="1">
+          <mxGeometry height="20" width="140" x="830" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-67" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;dashed=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1200" y="970" as="sourcePoint" />
+            <mxPoint x="80" y="970" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-68" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Njoftim per refuzim" vertex="1">
+          <mxGeometry height="20" width="140" x="610" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-69" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;[Raportimi aprovohet]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="122.5" x="550" y="980" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-70" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="760" y="1030" as="sourcePoint" />
+            <mxPoint x="595" y="1030" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-71" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Aprovon raportimin" vertex="1">
+          <mxGeometry height="20" width="140" x="610" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-72" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="597.5" y="1070" as="sourcePoint" />
+            <mxPoint x="397.5" y="1070" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-73" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Perditeson statusin APPROVED&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="235" x="375" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-74" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="760" y="1100" as="sourcePoint" />
+            <mxPoint x="595" y="1100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-75" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Cakton ekipin pergjegjes" vertex="1">
+          <mxGeometry height="20" width="140" x="607.5" y="1070" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-76" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="597.5" y="1140" as="sourcePoint" />
+            <mxPoint x="397.5" y="1140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-77" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Ruaj caktimin e ekipit&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="235" x="390" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-78" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="600" y="1170" as="sourcePoint" />
+            <mxPoint x="880" y="1170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-79" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Dergo raportimin per intervenim" vertex="1">
+          <mxGeometry height="20" width="195" x="640" y="1140" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-81" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="880" y="1250" as="sourcePoint" />
+            <mxPoint x="400" y="1250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-82" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Merr detajet e intervenimit&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="235" x="440" y="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-83" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="880" y="1270" as="sourcePoint" />
+            <mxPoint x="1040" y="1270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-84" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Dergo detyren e caktuar&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="235" x="850" y="1250" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-86" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="3.Realizimi i intervenimit-M3" vertex="1">
+          <mxGeometry height="40" width="195" x="860" y="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-87" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1040" y="1300" as="sourcePoint" />
+            <mxPoint x="875" y="1300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-90" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Pranon detyren&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="10" width="205" x="880" y="1280" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-91" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="880" y="1370" as="sourcePoint" />
+            <mxPoint x="400" y="1370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-92" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Perditeson statusin ASSIGNED&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="235" x="450" y="1340" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-93" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1040" y="1400" as="sourcePoint" />
+            <mxPoint x="875" y="1400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-94" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Fillon intervenimin&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="10" width="205" x="865" y="1380" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-95" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="880" y="1430" as="sourcePoint" />
+            <mxPoint x="400" y="1430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-96" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Perditeson statusin IN_PROGRESS&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="235" x="460" y="1410" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-97" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1040" y="1460" as="sourcePoint" />
+            <mxPoint x="875" y="1460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-98" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Raporton perfundimin e punes&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="10" width="205" x="835" y="1440" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-99" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="880" y="1490" as="sourcePoint" />
+            <mxPoint x="400" y="1490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-100" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Ruaj rezultatin e intervenimit&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="235" x="460" y="1460" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-102" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="880" y="1540" as="sourcePoint" />
+            <mxPoint x="400" y="1540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-103" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Perditeson statusin RESOLVED&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="235" x="460" y="1520" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-105" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="880" y="1570" as="sourcePoint" />
+            <mxPoint x="1200" y="1570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-106" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Dergo kerkese per njoftim&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="10" width="205" x="890" y="1550" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-108" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="4.Komunikimi dhe vleresimi qytetar-M4" vertex="1">
+          <mxGeometry height="40" width="1145" x="65" y="1600" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-109" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1197.5" y="1670" as="sourcePoint" />
+            <mxPoint x="400" y="1670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-110" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Merr te dhenat e raportimit&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="235" x="645" y="1650" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-111" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;dashed=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1200" y="1710" as="sourcePoint" />
+            <mxPoint x="80" y="1710" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-114" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Njofton qytetarin per perfundimin&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="235" x="630" y="1690" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-115" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="80" y="1740" as="sourcePoint" />
+            <mxPoint x="1200" y="1740" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-116" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Dergo vleresimin dhe komentin&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="235" x="630" y="1720" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-117" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.4771" as="geometry">
+            <Array as="points">
+              <mxPoint x="1220" y="1760" />
+              <mxPoint x="1230" y="1770" />
+              <mxPoint x="1220" y="1790" />
+            </Array>
+            <mxPoint x="1200" y="1760" as="sourcePoint" />
+            <mxPoint x="1200" y="1790" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-118" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Valido vleresimin&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="140" x="1125" y="1740" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-119" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1197.5" y="1820" as="sourcePoint" />
+            <mxPoint x="400" y="1820" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-120" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Ruaj vleresimin dhe komentin&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="235" x="630" y="1800" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-121" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;dashed=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1197.5" y="1860" as="sourcePoint" />
+            <mxPoint x="77.5" y="1860" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-122" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Konfirmon ruajtjen e vleresimit&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="235" x="630" y="1840" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-123" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;[Qytetari nuk eshte i kenaqur]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="122.5" x="695" y="1870" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-124" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="82.5" y="1920" as="sourcePoint" />
+            <mxPoint x="1202.5" y="1920" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-125" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Kerkon rihapjen e raportimit&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="235" x="645" y="1900" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-126" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.4771" as="geometry">
+            <Array as="points">
+              <mxPoint x="1220" y="1940" />
+              <mxPoint x="1230" y="1950" />
+              <mxPoint x="1220" y="1970" />
+            </Array>
+            <mxPoint x="1200" y="1940" as="sourcePoint" />
+            <mxPoint x="1200" y="1970" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-127" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Verifikon kerkesen&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="150" x="1125" y="1920" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-128" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1197.5" y="2000" as="sourcePoint" />
+            <mxPoint x="400" y="2000" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-129" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Ruaj kerkesen per rihapje&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="235" x="645" y="1980" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-130" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1197.5" y="2040" as="sourcePoint" />
+            <mxPoint x="760" y="2040" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-131" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Dergo kerkesen per shqyrtim&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="235" x="835" y="2020" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-132" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="765" y="2080" as="sourcePoint" />
+            <mxPoint x="1200" y="2080" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-133" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Aprovon ose refuzon kerkesen&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="235" x="840" y="2060" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-134" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;[Kerkesa aprovohet]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="122.5" x="757.5" y="2090" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-135" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1197.5" y="2140" as="sourcePoint" />
+            <mxPoint x="400" y="2140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-136" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Perditeson statusin OPEN&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="235" x="730" y="2120" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-137" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1201.25" y="2180" as="sourcePoint" />
+            <mxPoint x="880" y="2180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-138" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Dergo perseri per intervenim&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="235" x="910" y="2160" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-139" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;[Kerkesa refuzohet]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="122.5" x="757.5" y="2190" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-141" edge="1" parent="1" style="endArrow=classicThin;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=oval;startFill=1;endFill=1;curveGeometry=1;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1200" y="2240" as="sourcePoint" />
+            <mxPoint x="80" y="2240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-142" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;blockquote style=&quot;margin: 0px 0px 0px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px;&quot;&gt;Ruaj statusin e refuzimit&lt;/blockquote&gt;" vertex="1">
+          <mxGeometry height="20" width="235" x="730" y="2220" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-144" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;labelPerimeter=1;" value="Actor" vertex="1">
+          <mxGeometry height="60" width="30" x="65" y="2310" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-145" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="M1-Raportimet" vertex="1">
+          <mxGeometry height="40" width="100" x="200" y="2320" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-146" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Database" vertex="1">
+          <mxGeometry height="40" width="100" x="360" y="2320" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-147" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="M2-Vleresimi dhe shperndarja" vertex="1">
+          <mxGeometry height="40" width="100" x="570" y="2320" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-148" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;labelPerimeter=1;" value="Actor" vertex="1">
+          <mxGeometry height="60" width="30" x="741.25" y="2310" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-149" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="M3-Intervenimet" vertex="1">
+          <mxGeometry height="40" width="100" x="830" y="2320" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-153" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;labelPerimeter=1;" value="Actor" vertex="1">
+          <mxGeometry height="60" width="30" x="1023" y="2310" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-154" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="M4-Komunikimi dhe vleresimi" vertex="1">
+          <mxGeometry height="40" width="100" x="1145" y="2320" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-157" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Qytetari" vertex="1">
+          <mxGeometry height="30" width="60" x="50" y="2390" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-158" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Administratori" vertex="1">
+          <mxGeometry height="30" width="60" x="730" y="2390" as="geometry" />
+        </mxCell>
+        <mxCell id="WYeXIcixpagNqreWO53R-159" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Ekipi pergjegjes" vertex="1">
+          <mxGeometry height="30" width="90" x="993" y="2390" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
